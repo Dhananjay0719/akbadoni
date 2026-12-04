@@ -4,13 +4,13 @@ import { usePageMeta } from '../lib/hooks';
 import { useSite } from '../lib/site';
 import { features } from '../lib/features';
 
-function Prose({ body }) {
+function Prose({ body, on }) {
   return (
     <section className="paper py-16 sm:py-24">
       <div className="wrap">
         <div className="max-w-[44rem]">
           {/* an entry may name a feature (third item): it is shown only while that feature is on */}
-          {body.filter(([, , feature]) => !feature || features[feature]).map(([tag, content], i) => {
+          {body.filter(([, , feature]) => !feature || on[feature]).map(([tag, content], i) => {
             if (tag === 'h2') return <Reveal as="h2" key={i} className="mt-14 text-[2rem] text-ink-900">{content}</Reveal>;
             if (tag === 'ul') {
               return (
@@ -38,7 +38,7 @@ function LegalPage({ page }) {
   return (
     <>
       <PageHeader eyebrow={c.legal.eyebrow} title={t.title} crumbs={[[t.crumb || t.title]]} vignette="scales" />
-      <Prose body={t.body(name)} />
+      <Prose body={t.body(name)} on={{ ...features, enquiryMail: Boolean(data.enquiryMail) }} />
     </>
   );
 }

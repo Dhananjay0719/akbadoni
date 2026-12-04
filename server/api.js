@@ -28,7 +28,9 @@ api.post('/contact', contactLimiter, async (req, res) => {
   const { data, errors } = enquirySchema(req.body);
   if (errors) return res.status(422).json({ error: 'Please correct the highlighted fields.', fields: errors });
   const row = await collection('enquiries').insert({ ...data, read: false });
-  notifyEnquiry(row).catch((e) => console.error('[mail] failed:', e.message));
+  // Sent before replying: on Vercel the function can be paused as soon as the response is out.
+  // The enquiry is already saved, so a failed e-mail is only logged.
+  await notifyEnquiry(row).catch((e) => console.error('[mail] failed:', e.message));
   res.json({ ok: true });
 });
 

@@ -3,6 +3,7 @@
 import { collection, settings } from './store.js';
 import { youTubeThumbnail } from '../shared/youtube.js';
 import { judgementFilePath } from './filestore.js';
+import { mailConfigured } from './mailer.js';
 
 const byDateDesc = (key) => (a, b) => String(b[key] || '').localeCompare(String(a[key] || '')) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
 const bySort = (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
@@ -37,5 +38,7 @@ export async function publicSite() {
     media,
     testimonials,
     gallery,
+    // whether a copy of each enquiry is e-mailed to the office (the privacy policy says so)
+    enquiryMail: mailConfigured(),
   };
 }

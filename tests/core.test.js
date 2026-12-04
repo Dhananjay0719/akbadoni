@@ -8,6 +8,7 @@ import { config } from '../server/config.js';
 import { CONTENT_VERSION, migrateContent, thirtyFive, V3, V4 } from '../server/migrations.js';
 import { hindi } from '../src/i18n/content.hi.js';
 import { handleOf } from '../src/lib/format.js';
+import { enquiryEmail, mailConfigured, notifyEnquiry } from '../server/mailer.js';
 
 test('YouTube: accepts standard URL forms', () => {
   for (const u of [
@@ -195,4 +196,44 @@ test('Instagram handle from the profile address', () => {
   assert.equal(handleOf('https://www.instagram.com/badoniajaykumar/?hl=en'), '@badoniajaykumar');
   assert.equal(handleOf('https://www.instagram.com/'), '');
   assert.equal(handleOf('not a link'), '');
+});
+
+test('enquiry e-mail: sent only when configured, with Reply going to the person who wrote', async () => {
+  const saved = { mail: { ...config.mail }, siteUrl: config.siteUrl };
+  const realFetch = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (url, init) => {
+    sent.push({ url, init });
+    return { ok: true, status: 200, json: async () => ({ id: 'x' }) };
+  };
+  const e = { name: 'Ravi Kumar', email: 'ravi@example.com', phone: '', subject: 'Bail\napplication', message: 'Line one\nLine two', createdAt: '2026-12-04T09:30:00.000Z' };
+  try {
+    Object.assign(config.mail, { resendKey: '', from: '', to: '' });
+    assert.equal(mailConfigured(), false);
+    await notifyEnquiry(e);
+    assert.equal(sent.length, 0); // not configured: nothing is sent
+
+    Object.assign(config.mail, { resendKey: 're_test_key_123', from: 'Website enquiries <onboarding@resend.dev>', to: 'a@example.com, b@example.com' });
+    config.siteUrl = 'https://ajaykumarbadoni.com';
+    assert.equal(mailConfigured(), true);
+    await notifyEnquiry(e);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].url, 'https://api.resend.com/emails');
+    assert.equal(sent[0].init.headers.Authorization, 'Bearer re_test_key_123');
+    const body = JSON.parse(sent[0].init.body);
+    assert.deepEqual(body, enquiryEmail(e));
+    assert.deepEqual(body.to, ['a@example.com', 'b@example.com']);
+    assert.equal(body.reply_to, 'ravi@example.com');
+    assert.equal(body.subject, 'Website enquiry: Bail application'); // one line
+    assert.match(body.text, /^Name: Ravi Kumar\nE-mail: ravi@example.com\nTelephone: —\nSubject: Bail application\n\nLine one\nLine two\n/);
+    assert.match(body.text, /Received 4 Dec 2026, 3:00\s?pm IST/i);
+    assert.match(body.text, /All enquiries: https:\/\/ajaykumarbadoni\.com\/admin\/enquiries$/);
+
+    globalThis.fetch = async () => ({ ok: false, status: 403, json: async () => ({}) });
+    await assert.rejects(notifyEnquiry(e), /403/);
+  } finally {
+    globalThis.fetch = realFetch;
+    Object.assign(config.mail, saved.mail);
+    config.siteUrl = saved.siteUrl;
+  }
 });

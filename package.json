@@ -10,6 +10,7 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "start": "NODE_ENV=production node server/index.js",
     "set-password": "node scripts/set-password.mjs",
+    "set-mail": "node scripts/set-mail.mjs",
     "hash-password": "node scripts/hash-password.mjs",
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "lint": "eslint .",

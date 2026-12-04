@@ -253,6 +253,7 @@ export default {
         ['p', 'This policy explains how information you provide through this website is handled.'],
         ['h2', 'Information collected'],
         ['p', 'When you submit the enquiry form, the name, email address, telephone number (if given), subject and message you enter are stored so that the office can review and respond to your enquiry. No account is required to use this website, and no advertising or tracking cookies are used.'],
+        ['p', 'A copy of each enquiry is also sent to the office by e-mail, through an e-mail delivery service, so that it can be read promptly.', 'enquiryMail'],
         ['h2', 'How it is used'],
         ['p', 'Enquiry details are used only to consider and respond to your enquiry. They are not sold, shared for marketing, or disclosed to third parties except where required by law. Please do not send confidential documents or sensitive personal details through the form.'],
         ['h2', 'Videos'],

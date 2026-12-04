@@ -115,6 +115,13 @@ in this folder. It asks for the password twice without showing it, saves only it
 `ADMIN_PASSWORD_HASH` (production, sensitive), rebuilds the live site and checks that sign-in works. Changing
 the password signs every device out. Needs the Vercel CLI signed in (`npx vercel login`).
 
+**E-mail for new enquiries** (to akbadoni1971@gmail.com): run `npm run set-mail` in this folder and paste a
+[Resend](https://resend.com) API key (free plan). It sends a test e-mail first, then saves `RESEND_API_KEY`
+(sensitive), `ENQUIRY_FROM` and `ENQUIRY_TO` and rebuilds the live site. Reply in an enquiry e-mail goes to the
+person who wrote. Until `ajaykumarbadoni.com` is verified in Resend (three DNS records at GoDaddy), the e-mails come
+from `onboarding@resend.dev`, which Resend only delivers to the address the Resend account was opened with. The
+privacy policy mentions the e-mail copy only while it is switched on.
+
 **First-time content import** (already done): `npx vercel env pull .env.production.local --environment=production`
 then `npm run db:setup:prod`. It's safe to re-run, because collections that already contain data are skipped.
 
