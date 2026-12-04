@@ -249,7 +249,8 @@ export async function renderPage(template, req) {
           `<meta name="twitter:image" content="${esc(image)}" />`,
         ]),
     config.googleVerification ? `<meta name="google-site-verification" content="${esc(config.googleVerification)}" />` : '',
-    m.preloadHero ? '<link rel="preload" as="image" href="/images/portrait/hero-1080.webp" imagesrcset="/images/portrait/hero-720.webp 720w, /images/portrait/hero-1080.webp 1080w, /images/portrait/hero-1580.webp 1580w" imagesizes="(min-width: 1024px) 46vw, 92vw" fetchpriority="high" />' : '',
+    // the hero's photograph (CHAMBER_PHOTO in src/home/HeroFrame.jsx)
+    m.preloadHero ? '<link rel="preload" as="image" href="/images/portrait/chamber-864.webp" imagesrcset="/images/portrait/chamber-576.webp 576w, /images/portrait/chamber-864.webp 864w, /images/portrait/chamber-1152.webp 1152w" imagesizes="(min-width: 1024px) 29rem, 76vw" fetchpriority="high" />' : '',
     m.ld ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': m.ld })}</script>` : '',
   ].filter(Boolean).join('\n    ');
 

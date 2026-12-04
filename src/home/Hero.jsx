@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import EngravedPortrait from '../components/EngravedPortrait';
-import Guilloche from '../components/Guilloche';
+import { ChamberFrame, Halo } from './HeroFrame';
 import { ArrowRight, Mail, Phone } from '../components/Icons';
 import { useLang } from '../lib/i18n';
 import { finePointer, gsap, onStage, useMotion } from '../lib/motion';
@@ -76,15 +75,26 @@ export default function Hero({ s }) {
     const letters = q('.hero-last .ltr');
     gsap.set(letters, { yPercent: 112, rotate: hi ? 0 : 5, transformOrigin: '0% 100%' });
     gsap.set(q('.hero-first span'), { yPercent: 120 });
-    gsap.set(q('.hero-medallion'), { scale: 0.82, opacity: 0 });
-    gsap.set(q('.hero-portrait'), { y: 70, opacity: 0 });
+    const arches = q('.halo-arch');
+    gsap.set(q('.hero-halo'), { scale: 0.9, opacity: 0, transformOrigin: '50% 47.5%' });
+    gsap.set(q('.halo-line'), { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(q('.halo-crown'), { opacity: 0 });
+    gsap.set(q('.halo-rays'), { opacity: 0 });
+    gsap.set(q('.hero-frame'), { y: 56, opacity: 0 });
+    gsap.set(q('.hf-draw'), { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(q('.hf-key'), { scale: 0, opacity: 0, transformOrigin: '50% 50%' });
     gsap.set(q('.hero-fade'), { opacity: 0, y: 26 });
     gsap.set(q('.hero-rule'), { scaleX: 0 });
     const off = onStage(() => {
       gsap
         .timeline()
-        .to(q('.hero-medallion'), { scale: 1, opacity: 1, duration: 2.2 }, 0)
-        .to(q('.hero-portrait'), { y: 0, opacity: 1, duration: 1.7 }, 0.1)
+        .to(q('.hero-halo'), { scale: 1, opacity: 1, duration: 2.4 }, 0)
+        .to(q('.hero-frame'), { y: 0, opacity: 1, duration: 1.7 }, 0.1)
+        .to(q('.hf-draw'), { strokeDashoffset: 0, duration: 1.9, ease: 'power2.inOut', stagger: 0.06 }, 0.35)
+        .to(q('.hf-key'), { scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.3)
+        .to(q('.halo-rays'), { opacity: 1, duration: 2.6, ease: 'power1.inOut' }, 0.9)
+        .add(arches.map((a, i) => gsap.to(a.querySelectorAll('.halo-line'), { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut', delay: 0.45 + i * 0.16 })), 0)
+        .to(q('.halo-crown'), { opacity: 1, duration: 0.8, stagger: 0.16 }, 1.2)
         .to(letters, { yPercent: 0, rotate: 0, duration: 1.5, stagger: 0.07 }, 0.25)
         .to(q('.hero-first span'), { yPercent: 0, duration: 1.3, stagger: 0.08 }, 0.45)
         .to(q('.hero-rule'), { scaleX: 1, duration: 1.4, stagger: 0.1 }, 0.6)
@@ -95,31 +105,31 @@ export default function Hero({ s }) {
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
       const st = { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.6 };
-      gsap.to(q('.hero-portrait-move'), { yPercent: -7, scale: 1.035, ease: 'none', scrollTrigger: { ...st, onUpdate: fade } });
-      gsap.to(q('.hero-medallion-move'), { yPercent: -16, scale: 1.16, rotate: 24, ease: 'none', scrollTrigger: st });
+      gsap.to(q('.hero-frame-move'), { yPercent: -7, scale: 1.035, ease: 'none', scrollTrigger: { ...st, onUpdate: fade } });
+      gsap.to(q('.hero-halo-move'), { yPercent: -9, scale: 1.12, ease: 'none', scrollTrigger: st });
       gsap.to(q('.hero-name'), { yPercent: 34, ease: 'none', scrollTrigger: st });
       gsap.to(q('.hero-side'), { yPercent: -46, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '55% top' } });
       gsap.to(q('.hero-shade'), { opacity: 1, ease: 'none', scrollTrigger: st });
     });
     // Here the hero is taller than the screen: nothing that is still to be read may fade.
     mm.add('(max-width: 1023px)', () => {
-      const st = { trigger: q('.hero-portrait-move')[0], start: 'top top', end: 'bottom top', scrub: 0.4 };
-      gsap.to(q('.hero-portrait-move'), { yPercent: 5, ease: 'none', scrollTrigger: { ...st, onUpdate: fade } });
-      gsap.to(q('.hero-medallion-move'), { yPercent: 8, scale: 1.12, rotate: 24, ease: 'none', scrollTrigger: st });
+      const st = { trigger: q('.hero-stage')[0], start: 'top top', end: 'bottom top', scrub: 0.4 };
+      gsap.to(q('.hero-frame-move'), { yPercent: 5, ease: 'none', scrollTrigger: { ...st, onUpdate: fade } });
+      gsap.to(q('.hero-halo-move'), { yPercent: 8, scale: 1.1, ease: 'none', scrollTrigger: st });
     });
 
     if (!finePointer()) return off;
     // Layers drift with the pointer; the foil catches the light.
-    const mx = gsap.quickTo(q('.hero-medallion-drift'), 'x', { duration: 1.2, ease: 'power3.out' });
-    const my = gsap.quickTo(q('.hero-medallion-drift'), 'y', { duration: 1.2, ease: 'power3.out' });
-    const px = gsap.quickTo(q('.hero-portrait-drift'), 'x', { duration: 1.4, ease: 'power3.out' });
+    const mx = gsap.quickTo(q('.hero-halo-drift'), 'x', { duration: 1.2, ease: 'power3.out' });
+    const my = gsap.quickTo(q('.hero-halo-drift'), 'y', { duration: 1.2, ease: 'power3.out' });
+    const px = gsap.quickTo(q('.hero-frame-drift'), 'x', { duration: 1.4, ease: 'power3.out' });
     const nx = gsap.quickTo(q('.hero-last'), 'x', { duration: 1.6, ease: 'power3.out' });
     const move = (e) => {
       const x = e.clientX / window.innerWidth - 0.5;
       const y = e.clientY / window.innerHeight - 0.5;
-      mx(x * 34);
-      my(y * 22);
-      px(x * -14);
+      mx(x * 16);
+      my(y * 10);
+      px(x * -8);
       nx(x * 10);
     };
     el.addEventListener('pointermove', move);
@@ -135,19 +145,12 @@ export default function Hero({ s }) {
       <span className="hero-beam" aria-hidden="true" />
       <Dust />
 
-      <div className="hero-medallion-move" aria-hidden="true">
-        <div className="hero-medallion-drift">
-          <div className="hero-medallion">
-            <span className="hero-glow" />
-            <div className="absolute inset-0 animate-spin-slow"><Guilloche preset="outer" width={0.6} opacity={0.75} className="w-full" /></div>
-            <div className="absolute inset-[14%] animate-spin-slow [animation-direction:reverse] [animation-duration:160s]"><Guilloche preset="inner" width={0.55} opacity={0.62} className="w-full" /></div>
-          </div>
+      <div className="hero-stage">
+        <div className="hero-halo-move" aria-hidden="true">
+          <div className="hero-halo-drift"><Halo /></div>
         </div>
-      </div>
-
-      <div className="hero-portrait-move">
-        <div className="hero-portrait-drift">
-          <div className="hero-portrait"><EngravedPortrait alt={c.hero.portrait(s.name)} className="h-full w-full" controls={out} /></div>
+        <div className="hero-frame-move">
+          <div className="hero-frame-drift"><ChamberFrame alt={c.hero.chamber(s.name)} controls={out} /></div>
         </div>
       </div>
       <span className="hero-floor" aria-hidden="true" />

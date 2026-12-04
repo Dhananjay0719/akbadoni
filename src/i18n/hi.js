@@ -39,6 +39,7 @@ export default {
     judgements: 'प्रमुख निर्णय',
     contact: 'संपर्क करें',
     portrait: (name) => `${name}, अधिवक्ता का चित्र`,
+    chamber: (name) => `${name}, अधिवक्ता, अपने कक्ष में अपनी मेज़ पर`,
     office: 'पूर्व पद',
     meta: (name) => `${name} — अधिवक्ता, विकासनगर एवं देहरादून`,
   },

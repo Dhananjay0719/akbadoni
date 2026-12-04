@@ -39,6 +39,7 @@ export default {
     judgements: 'Notable judgements',
     contact: 'Contact',
     portrait: (name) => `Portrait of ${name}, Advocate`,
+    chamber: (name) => `${name}, Advocate, at his desk in chambers`,
     office: 'Formerly in office as',
     meta: (name) => `${name} — Advocate, Vikasnagar & Dehradun`,
   },

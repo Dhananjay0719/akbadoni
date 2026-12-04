@@ -1,5 +1,6 @@
-// The portrait, first cut as a banknote engraving and then developing into the photograph.
-// Under the pointer it turns back into an engraving. Plain <img> when WebGL is unavailable.
+// A portrait, first cut as a banknote engraving and then developing into the photograph,
+// outwards from the face. Under the pointer it turns back into an engraving. Plain <img> when
+// WebGL is unavailable. Works for cut-outs (transparent background) and for full photographs.
 import { useEffect, useRef } from 'react';
 import { finePointer, gsap, onStage, reducedMotion } from '../lib/motion';
 
@@ -15,6 +16,7 @@ uniform float uShow;    // 0..1 photograph developing
 uniform vec3 uLens;     // x, y, radius in css px
 uniform float uOut;     // 0..1 scrolled away → back to engraving
 uniform float uTime;
+uniform vec2 uFace;    // where the face is, as a fraction of the picture
 
 float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -46,7 +48,7 @@ void main(){
   plate*=cut;
 
   // photograph develops outwards from the face
-  float d=distance(px,uRes*vec2(.44,.21))/uRes.y;
+  float d=distance(px,uRes*uFace)/uRes.y;
   float dev=smoothstep(uShow*1.35+.02,uShow*1.35-.22,d+(n-.5)*.30);
   float lens=0.;
   float ring=0.;
@@ -71,9 +73,20 @@ function compile(gl, type, src) {
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-export default function EngravedPortrait({ alt, className = '', controls }) {
+const CUTOUT = {
+  src: '/images/portrait/hero-1080.webp',
+  srcSet: '/images/portrait/hero-720.webp 720w, /images/portrait/hero-1080.webp 1080w, /images/portrait/hero-1580.webp 1580w',
+  sizes: '(min-width: 1024px) 46vw, 92vw',
+  width: 1580,
+  height: 2030,
+  face: [0.44, 0.21],
+  fit: 'object-contain object-bottom',
+};
+
+export default function EngravedPortrait({ alt, className = '', controls, image = CUTOUT }) {
   const canvasRef = useRef(null);
   const imgRef = useRef(null);
+  const [faceX, faceY] = image.face;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -95,7 +108,7 @@ export default function EngravedPortrait({ alt, className = '', controls }) {
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['uRes', 'uDpr', 'uCut', 'uShow', 'uLens', 'uOut', 'uTime'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const u = Object.fromEntries(['uRes', 'uDpr', 'uCut', 'uShow', 'uLens', 'uOut', 'uTime', 'uFace'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -130,6 +143,7 @@ export default function EngravedPortrait({ alt, className = '', controls }) {
       gl.uniform1f(u.uOut, s.out);
       gl.uniform3f(u.uLens, s.x, s.y, s.r);
       gl.uniform1f(u.uTime, (performance.now() - t0) / 1000);
+      gl.uniform2f(u.uFace, faceX, faceY);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -177,18 +191,28 @@ export default function EngravedPortrait({ alt, className = '', controls }) {
       };
     }
 
+    // The lens follows the pointer over the picture. It listens on the window, because the hero's
+    // text layer lies above the portrait and receives the pointer events.
     let move;
     let leave;
-    const host = canvas.parentElement;
     if (finePointer()) {
+      let inside = false;
+      leave = () => {
+        if (!inside) return;
+        inside = false;
+        gsap.to(s, { r: 0, duration: 0.6, ease: 'power3.inOut', onUpdate: () => { dirty = true; } });
+      };
       move = (e) => {
         const r = canvas.getBoundingClientRect();
-        gsap.to(s, { x: e.clientX - r.left, y: e.clientY - r.top, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
-        if (s.show > 0.98) gsap.to(s, { r: 104, duration: 0.7, ease: 'power3.out', overwrite: false });
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        if (x < 0 || y < 0 || x > r.width || y > r.height) return leave();
+        inside = true;
+        gsap.to(s, { x, y, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+        if (s.show > 0.98) gsap.to(s, { r: Math.min(104, r.width * 0.22), duration: 0.7, ease: 'power3.out', overwrite: false });
       };
-      leave = () => gsap.to(s, { r: 0, duration: 0.6, ease: 'power3.inOut', onUpdate: () => { dirty = true; } });
-      host.addEventListener('pointermove', move);
-      host.addEventListener('pointerleave', leave);
+      window.addEventListener('pointermove', move, { passive: true });
+      document.documentElement.addEventListener('pointerleave', leave);
     }
 
     return () => {
@@ -198,29 +222,29 @@ export default function EngravedPortrait({ alt, className = '', controls }) {
       off();
       gsap.killTweensOf(s);
       if (move) {
-        host.removeEventListener('pointermove', move);
-        host.removeEventListener('pointerleave', leave);
+        window.removeEventListener('pointermove', move);
+        document.documentElement.removeEventListener('pointerleave', leave);
       }
       img.style.opacity = '';
       gl.deleteTexture(tex);
       gl.deleteProgram(prog);
     };
-  }, [controls]);
+  }, [controls, faceX, faceY]);
 
   return (
     <div className={`relative ${className}`}>
       <img
         ref={imgRef}
-        src="/images/portrait/hero-1080.webp"
-        srcSet="/images/portrait/hero-720.webp 720w, /images/portrait/hero-1080.webp 1080w, /images/portrait/hero-1580.webp 1580w"
-        sizes="(min-width: 1024px) 46vw, 92vw"
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={image.sizes}
         alt={alt}
-        width="1580"
-        height="2030"
+        width={image.width}
+        height={image.height}
         fetchPriority="high"
         decoding="async"
         draggable="false"
-        className="block h-full w-full object-contain object-bottom"
+        className={`block h-full w-full ${image.fit}`}
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-0" aria-hidden="true" />
     </div>
