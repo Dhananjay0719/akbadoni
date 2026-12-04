@@ -181,7 +181,38 @@ function toV3(s) {
   return next;
 }
 
-export const CONTENT_VERSION = 3;
+// ── Version 4 · December 2026 ───────────────────────────────────────────────
+// Thirty-five years at the Bar, not twenty-five; and the Instagram page. Only wording that still
+// says twenty-five changes, and the Instagram address is added only if none has been entered.
+export const V4 = { instagram: 'https://www.instagram.com/badoniajaykumar' };
+
+const TWENTY_FIVE = [
+  [/\b([Tt])wenty-five years/g, (_, t) => `${t === 'T' ? 'T' : 't'}hirty-five years`],
+  [/\b25(\+?) years/g, '35$1 years'],
+  [/पच्चीस वर्ष/g, 'पैंतीस वर्ष'],
+  [/\b25(\+?) वर्ष/g, '35$1 वर्ष'],
+];
+export const thirtyFive = (t) => (typeof t === 'string' ? TWENTY_FIVE.reduce((x, [re, to]) => x.replace(re, to), t) : t);
+
+/** The profile wording in English, or in the Hindi kept beside it (`hi`). */
+function profileIn35(o) {
+  if (!o || typeof o !== 'object') return o;
+  const out = { ...o };
+  for (const k of ['heroStatement', 'principle', 'enrolment']) if (typeof out[k] === 'string') out[k] = thirtyFive(out[k]);
+  for (const k of ['bio', 'roles', 'education', 'associations', 'publications']) if (Array.isArray(out[k])) out[k] = out[k].map((x) => thirtyFive(x));
+  if (Array.isArray(out.highlights)) out.highlights = out.highlights.map((h) => (h?.value === '25+' ? { ...h, value: '35+' } : h));
+  return out;
+}
+
+function toV4(s) {
+  const next = profileIn35(s);
+  if (next.hi) next.hi = profileIn35(next.hi);
+  if (Number(next.experienceYears) === 25) next.experienceYears = 35;
+  if (!next.social?.instagram) next.social = { ...(next.social || {}), instagram: V4.instagram };
+  return next;
+}
+
+export const CONTENT_VERSION = 4;
 
 /** Returns updated settings, or null when nothing needs to change. Each update runs once, in order. */
 export function migrateContent(settings) {
@@ -190,5 +221,6 @@ export function migrateContent(settings) {
   let next = settings;
   if (from < 2) next = toV2(next);
   if (from < 3) next = toV3(next);
+  if (from < 4) next = toV4(next);
   return { ...next, contentVersion: CONTENT_VERSION };
 }

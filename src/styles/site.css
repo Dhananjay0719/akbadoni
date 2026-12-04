@@ -198,6 +198,9 @@ html[lang^='hi'] .hero-role { font-style: normal; line-height: 1.6; }
 .hero-contact a:hover { color: #f0dcab; }
 .hero-contact svg { color: #cfaa63; }
 .hero-foot { order: 4; display: none; }
+.hero-place { display: inline-flex; align-items: center; gap: 0.55rem; transition: color 0.3s; }
+.hero-place svg { color: #cfaa63; }
+.hero-place:hover { color: #f0dcab; }
 
 @media (min-width: 1024px) {
   /* --last, --first: the two sizes of the name. --above: how far the name reaches up from the foot of the hero. */
@@ -484,6 +487,10 @@ html[lang^='hi'] .pillar-title { font-weight: 400; line-height: 1.5; }
 .band-digit { display: inline-block; background-size: 900% 100%; }
 .band-mail { display: inline-flex; align-items: center; gap: 0.8rem; max-width: 100%; font-size: clamp(1.02rem, 2vw, 1.4rem); color: #f7ebcb; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.6s var(--court); overflow-wrap: anywhere; }
 .band-mail:hover { background-size: 100% 1px; }
+.band-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.4rem; margin-top: 1.2rem; }
+.band-link { display: inline-flex; align-items: center; gap: 0.65rem; font-size: clamp(0.98rem, 1.6vw, 1.1rem); color: rgba(247, 235, 203, 0.84); background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: color 0.3s, background-size 0.6s var(--court); }
+.band-link:hover { color: #f7ebcb; background-size: 100% 1px; }
+.band-link svg { color: #e2c88b; }
 
 /* ───────────── Call dock (phones) ───────────── */
 .call-dock { position: fixed; left: 50%; bottom: calc(0.9rem + env(safe-area-inset-bottom)); z-index: 35; display: flex; gap: 0.5rem; translate: -50% 0; opacity: 0; transform: translateY(5rem); transition: opacity 0.4s, transform 0.7s var(--court); }

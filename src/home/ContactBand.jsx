@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { GavelArt } from '../components/Gavel';
-import { ArrowRight, Mail } from '../components/Icons';
+import { ArrowRight, Mail, MapPin, Social } from '../components/Icons';
 import Split from '../components/Split';
 import { Reveal } from '../components/ui';
 import { useLang } from '../lib/i18n';
-import { telHref } from '../lib/format';
+import { handleOf, telHref } from '../lib/format';
 import { gsap, reducedMotion, ScrollTrigger, useMotion } from '../lib/motion';
 import { TLink } from '../lib/nav';
 
@@ -12,6 +12,7 @@ import { TLink } from '../lib/nav';
 export default function ContactBand({ s }) {
   const { c, lang } = useLang();
   const k = s.contact || {};
+  const insta = s.social?.instagram;
   const strike = useRef(null);
 
   const ref = useMotion(({ q, reduced }) => {
@@ -59,6 +60,22 @@ export default function ContactBand({ s }) {
         {k.email && (
           <Reveal className="mt-5">
             <a href={`mailto:${k.email}`} className="band-mail"><Mail className="h-5 w-5 shrink-0" /><span>{k.email}</span></a>
+          </Reveal>
+        )}
+        {(k.mapUrl || insta) && (
+          <Reveal delay={60} className="band-links">
+            {k.mapUrl && (
+              <a href={k.mapUrl} target="_blank" rel="noopener noreferrer" className="band-link" aria-label={`${c.call.map} (${c.common.newTab})`}>
+                <MapPin className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>{c.call.map}</span>
+              </a>
+            )}
+            {insta && (
+              <a href={insta} target="_blank" rel="noopener noreferrer" className="band-link" aria-label={`${c.call.instagram} ${handleOf(insta)} (${c.common.newTab})`}>
+                <Social.instagram className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>{handleOf(insta) || c.call.instagram}</span>
+              </a>
+            )}
           </Reveal>
         )}
         <Reveal as="p" delay={120} className="mx-auto mt-8 max-w-2xl font-text text-[1.1rem] leading-relaxed text-ivory-100/75">{c.home.contactIntro}</Reveal>

@@ -5,8 +5,9 @@ import { parseYouTubeUrl, youTubeEmbedUrl } from '../shared/youtube.js';
 import { mediaSchema, enquirySchema, judgementSchema, settingsSchema } from '../server/schemas.js';
 import { createToken, currentAdmin, hashPassword } from '../server/auth.js';
 import { config } from '../server/config.js';
-import { migrateContent, V3 } from '../server/migrations.js';
+import { CONTENT_VERSION, migrateContent, thirtyFive, V3, V4 } from '../server/migrations.js';
 import { hindi } from '../src/i18n/content.hi.js';
+import { handleOf } from '../src/lib/format.js';
 
 test('YouTube: accepts standard URL forms', () => {
   for (const u of [
@@ -122,7 +123,7 @@ test('content v3: the unverified writ petitions area becomes Gangster Act, publi
   const bail = { id: 'bail', title: 'Bail', description: 'B', legalArea: '', note: '', published: true };
   const v2 = { name: 'N', contentVersion: 2, practiceAreas: [bail, writs], hi: { practiceAreas: { writs: { title: 'रिट' }, bail: { title: 'ज़मानत' } } } };
   const v3 = migrateContent(v2);
-  assert.equal(v3.contentVersion, 3);
+  assert.equal(v3.contentVersion, CONTENT_VERSION);
   assert.deepEqual(v3.practiceAreas.map((a) => a.id), ['bail', 'gangster-act']); // in the old area's place
   assert.deepEqual(v3.practiceAreas[1], V3.area);
   assert.equal(v3.practiceAreas[1].published, true);
@@ -137,8 +138,61 @@ test('content v3: the unverified writ petitions area becomes Gangster Act, publi
 
 test('content v3: the seed carries the new area, and its Hindi is built in', () => {
   const seed = JSON.parse(fs.readFileSync(new URL('../seed/data/settings.json', import.meta.url), 'utf8'));
-  assert.equal(seed.contentVersion, 3);
+  assert.equal(seed.contentVersion, CONTENT_VERSION);
   assert.deepEqual(seed.practiceAreas.find((a) => a.id === 'gangster-act'), V3.area);
   assert.ok(!seed.practiceAreas.some((a) => a.id === 'writs'));
   for (const k of ['title', 'description']) assert.match(hindi(V3.area[k]), /[ऀ-ॿ]/);
+});
+
+test('content v4: thirty-five years at the Bar, and the Instagram page', () => {
+  const hero = 'Over twenty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.';
+  const bio = 'Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than twenty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand.';
+  const v3 = {
+    contentVersion: 3,
+    experienceYears: 25,
+    heroStatement: hero,
+    bio: [bio, 'Second paragraph.'],
+    highlights: [{ value: '25+', label: 'Years of legal practice' }, { value: 'Hundreds', label: 'Criminal matters conducted' }],
+    social: { youtube: '', instagram: '' },
+    hi: { heroStatement: 'पच्चीस वर्षों से अधिक की वकालत', highlights: [{ value: '25+', label: '' }], practiceAreas: {} },
+    practiceAreas: [{ id: 'x', title: 'X', description: 'Imprisonment for twenty-five years.' }],
+  };
+  const v4 = migrateContent(v3);
+  assert.equal(v4.contentVersion, 4);
+  assert.equal(v4.experienceYears, 35);
+  assert.equal(v4.heroStatement, hero.replace('twenty-five', 'thirty-five'));
+  assert.deepEqual(v4.bio, [bio.replace('twenty-five', 'thirty-five'), 'Second paragraph.']);
+  assert.deepEqual(v4.highlights.map((h) => h.value), ['35+', 'Hundreds']);
+  assert.equal(v4.hi.heroStatement, 'पैंतीस वर्षों से अधिक की वकालत');
+  assert.equal(v4.hi.highlights[0].value, '35+');
+  assert.deepEqual(v4.social, { youtube: '', instagram: V4.instagram });
+  assert.deepEqual(v4.practiceAreas, v3.practiceAreas); // only his own profile wording
+  assert.equal(migrateContent(v4), null); // runs once
+
+  // what the admin has changed since is kept
+  const own = migrateContent({ ...v3, experienceYears: 30, heroStatement: 'Three decades at the Bar.', social: { instagram: 'https://www.instagram.com/someone' } });
+  assert.equal(own.experienceYears, 30);
+  assert.equal(own.heroStatement, 'Three decades at the Bar.');
+  assert.equal(own.social.instagram, 'https://www.instagram.com/someone');
+  assert.equal(thirtyFive('Twenty-five years; 25+ years; 25 years; 2025 years'), 'Thirty-five years; 35+ years; 35 years; 2025 years');
+});
+
+test('content v4: the seed says thirty-five years, in English and in Hindi', () => {
+  const seed = JSON.parse(fs.readFileSync(new URL('../seed/data/settings.json', import.meta.url), 'utf8'));
+  assert.equal(seed.contentVersion, 4);
+  assert.equal(seed.experienceYears, 35);
+  assert.equal(seed.highlights[0].value, '35+');
+  assert.equal(seed.social.instagram, V4.instagram);
+  assert.doesNotMatch(JSON.stringify(seed), /twenty-five|25\+/i);
+  for (const p of [seed.heroStatement, seed.bio[0]]) {
+    assert.match(p, /thirty-five years/);
+    assert.match(hindi(p), /पैंतीस वर्षों/);
+  }
+});
+
+test('Instagram handle from the profile address', () => {
+  assert.equal(handleOf('https://www.instagram.com/badoniajaykumar'), '@badoniajaykumar');
+  assert.equal(handleOf('https://www.instagram.com/badoniajaykumar/?hl=en'), '@badoniajaykumar');
+  assert.equal(handleOf('https://www.instagram.com/'), '');
+  assert.equal(handleOf('not a link'), '');
 });

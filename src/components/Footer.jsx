@@ -84,7 +84,11 @@ export default function Footer() {
             )}
             <li className="flex gap-3">
               <MapPin className="mt-1.5 h-4 w-4 shrink-0 text-gold-400" />
-              <span className="whitespace-pre-line">{contact.address || s.location}</span>
+              {contact.mapUrl ? (
+                <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="footer-link whitespace-pre-line" aria-label={`${contact.address || s.location}: ${c.call.map} (${c.common.newTab})`}>{contact.address || s.location}</a>
+              ) : (
+                <span className="whitespace-pre-line">{contact.address || s.location}</span>
+              )}
             </li>
             <li><TLink to="/contact" className="link-arrow mt-2 text-gold-300 hover:text-gold-200">{c.footer.enquiry}</TLink></li>
           </ul>

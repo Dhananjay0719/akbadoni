@@ -306,7 +306,7 @@ export function Settings() {
                 });
                 return (
                   <div key={i} className="adm-card is-inset grid gap-4 md:grid-cols-3">
-                    <TextInput label={`Box ${i + 1}: figure`} value={h.value} onChange={(x) => setH('value', x)} placeholder="e.g. 25+" />
+                    <TextInput label={`Box ${i + 1}: figure`} value={h.value} onChange={(x) => setH('value', x)} placeholder="e.g. 35+" />
                     <TextInput label="Heading / label" value={h.label} onChange={(x) => setH('label', x)} />
                     <TextInput label="Small note (emblem box only)" value={h.note} onChange={(x) => setH('note', x)} />
                   </div>

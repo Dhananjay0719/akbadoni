@@ -31,7 +31,7 @@ export default {
     noVoice: 'No English voice is installed on this device.',
     progress: (a, b) => `Passage ${a} of ${b}`,
   },
-  call: { label: 'Call', aria: (p) => `Call ${p}`, email: 'E-mail', mailAria: (e) => `Write to ${e}` },
+  call: { label: 'Call', aria: (p) => `Call ${p}`, email: 'E-mail', mailAria: (e) => `Write to ${e}`, map: 'Office on Google Maps', instagram: 'Instagram' },
   intro: { skip: 'Skip', label: 'Opening' },
   hero: {
     experience: (y) => `${y}+ years of legal experience`,

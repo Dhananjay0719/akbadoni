@@ -97,7 +97,7 @@ function personLd(site, base, d) {
     url: `${base}/`,
     image: `${base}/images/og-default.jpg`,
     founder: { '@id': `${base}/#person` },
-    description: d.service(s.experienceYears || 25),
+    description: d.service(s.experienceYears || 35),
     areaServed: [
       { '@type': 'City', name: 'Vikasnagar' },
       { '@type': 'City', name: 'Dehradun' },
@@ -126,7 +126,7 @@ function routeMeta(pathname, site, base, lang) {
   const d = DESCRIBE[lang];
   const s = site.settings;
   const name = s.name || 'Ajay Kumar Badoni';
-  const years = s.experienceYears || 25;
+  const years = s.experienceYears || 35;
   const brand = `${name}, ${c.common.advocate}`;
   const p = pathname.replace(/\/+$/, '') || '/';
 

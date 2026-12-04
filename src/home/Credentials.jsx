@@ -3,7 +3,7 @@ import Emblem from '../components/Emblem';
 import { useLang } from '../lib/i18n';
 import { gsap, reducedMotion, useMotion } from '../lib/motion';
 
-/** Counts up to the number inside a value such as "25+". */
+/** Counts up to the number inside a value such as "35+". */
 function Count({ value }) {
   const ref = useRef(null);
   const m = /^(\d+)(.*)$/.exec(value);

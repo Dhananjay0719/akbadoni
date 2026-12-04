@@ -232,7 +232,7 @@ export function settingsSchema(input) {
     .text('name', { required: true, max: 100, label: 'Name' })
     .text('honorific', { max: 20 })
     .text('designation', { max: 100 })
-    .int('experienceYears', { min: 0, max: 80, def: 25 })
+    .int('experienceYears', { min: 0, max: 80, def: 35 })
     .text('location', { max: 120 })
     .text('heroStatement', { max: 400, multiline: true })
     .text('principle', { max: 400, multiline: true })

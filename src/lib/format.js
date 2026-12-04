@@ -29,6 +29,16 @@ export const areasOf = (s) => String(s || '').split(',').map((x) => x.trim()).fi
 
 export const telHref = (p) => `tel:${String(p || '').replace(/[^+\d]/g, '')}`;
 
+/** "@name" from a profile address such as https://www.instagram.com/name, or ''. */
+export function handleOf(url) {
+  try {
+    const name = new URL(url).pathname.split('/').filter(Boolean)[0];
+    return name ? `@${decodeURIComponent(name)}` : '';
+  } catch {
+    return '';
+  }
+}
+
 /** Span of judgement years, e.g. "2021–2026". */
 export function yearSpan(judgements) {
   const years = judgements.map((j) => Number(yearOf(j.judgementDate))).filter(Boolean);

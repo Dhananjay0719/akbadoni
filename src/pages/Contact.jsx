@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Clock, Copy, Mail, MapPin, Phone } from '../components/Icons';
+import { ArrowRight, Check, Clock, Copy, Mail, MapPin, Phone, Social } from '../components/Icons';
 import Emblem from '../components/Emblem';
 import Split from '../components/Split';
 import { PageHeader, Reveal } from '../components/ui';
 import { useLang } from '../lib/i18n';
-import { telHref } from '../lib/format';
+import { handleOf, telHref } from '../lib/format';
 import { usePageMeta } from '../lib/hooks';
 import { gsap, reducedMotion } from '../lib/motion';
 import { TLink } from '../lib/nav';
@@ -95,6 +95,7 @@ export default function Contact() {
   const t = c.contact;
   const s = data.settings;
   const k = s.contact || {};
+  const insta = s.social?.instagram;
   usePageMeta(t.meta(s.name));
   const [form, setForm] = useState(draft);
   const [errors, setErrors] = useState({});
@@ -190,6 +191,12 @@ export default function Contact() {
                 <li className="flex gap-4">
                   <Clock className="mt-1 h-5 w-5 shrink-0 text-gold-600" />
                   <div><p className="text-[0.86rem] text-stone-500">{t.hours}</p><p className="whitespace-pre-line text-[1.08rem]">{k.hours}</p></div>
+                </li>
+              )}
+              {insta && (
+                <li className="flex gap-4">
+                  <Social.instagram className="mt-1 h-5 w-5 shrink-0 text-gold-600" />
+                  <div><p className="text-[0.86rem] text-stone-500">{c.call.instagram}</p><a href={insta} target="_blank" rel="noopener noreferrer" className="text-[1.08rem] hover:text-gold-700" aria-label={`${c.call.instagram} ${handleOf(insta)} (${c.common.newTab})`}>{handleOf(insta) || c.call.instagram}</a></div>
                 </li>
               )}
             </ul>

@@ -78,8 +78,8 @@ export const memory = {
   Advocate: 'अधिवक्ता',
   'Adv.': 'अधिवक्ता',
   'Vikasnagar & Dehradun, Uttarakhand': 'विकासनगर एवं देहरादून, उत्तराखण्ड',
-  'Over twenty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.':
-    'विकासनगर एवं देहरादून में पच्चीस वर्षों से अधिक की वकालत: फौजदारी विचारण एवं अपील, पारिवारिक न्यायालय, भूमि तथा आईटी मामले।',
+  'Over thirty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.':
+    'विकासनगर एवं देहरादून में पैंतीस वर्षों से अधिक की वकालत: फौजदारी विचारण एवं अपील, पारिवारिक न्यायालय, भूमि तथा आईटी मामले।',
   'The law presumes innocence. The prosecution must prove its case beyond reasonable doubt — and the defence exists to hold it to that standard.':
     'विधि अभियुक्त को निर्दोष मानकर चलती है। अभियोजन को अपना मामला युक्तियुक्त संदेह से परे सिद्ध करना होता है — और बचाव पक्ष का दायित्व है कि उसे इसी कसौटी पर परखे।',
   'Years of legal practice': 'वर्षों की वकालत',
@@ -90,8 +90,8 @@ export const memory = {
   'Trial & appellate practice': 'विचारण एवं अपील',
   'Criminal Defence': 'फौजदारी बचाव',
   'Ex Chief Legal Aid Defence Counsel, Dehradun': 'पूर्व चीफ लीगल एड डिफेन्स काउन्सिल, देहरादून',
-  'Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than twenty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand. Criminal trials and appeals are at the centre of his work, including cases before the Special and Fast Track Courts that try offences under the Protection of Children from Sexual Offences (POCSO) Act. He also appears in family court, land and property, information technology and other civil matters.':
-    'अजय कुमार बडोनी विकासनगर, देहरादून के अधिवक्ता हैं और उत्तराखण्ड के विकासनगर एवं देहरादून न्यायालयों में पच्चीस वर्षों से अधिक समय से वकालत कर रहे हैं। फौजदारी विचारण एवं अपीलें उनके कार्य का केंद्र हैं, जिनमें लैंगिक अपराधों से बालकों का संरक्षण (पोक्सो) अधिनियम के अपराधों का विचारण करने वाले विशेष एवं फास्ट ट्रैक न्यायालयों के मामले भी सम्मिलित हैं। वे पारिवारिक न्यायालय, भूमि एवं संपत्ति, सूचना प्रौद्योगिकी तथा अन्य दीवानी मामलों में भी पैरवी करते हैं।',
+  'Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than thirty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand. Criminal trials and appeals are at the centre of his work, including cases before the Special and Fast Track Courts that try offences under the Protection of Children from Sexual Offences (POCSO) Act. He also appears in family court, land and property, information technology and other civil matters.':
+    'अजय कुमार बडोनी विकासनगर, देहरादून के अधिवक्ता हैं और उत्तराखण्ड के विकासनगर एवं देहरादून न्यायालयों में पैंतीस वर्षों से अधिक समय से वकालत कर रहे हैं। फौजदारी विचारण एवं अपीलें उनके कार्य का केंद्र हैं, जिनमें लैंगिक अपराधों से बालकों का संरक्षण (पोक्सो) अधिनियम के अपराधों का विचारण करने वाले विशेष एवं फास्ट ट्रैक न्यायालयों के मामले भी सम्मिलित हैं। वे पारिवारिक न्यायालय, भूमि एवं संपत्ति, सूचना प्रौद्योगिकी तथा अन्य दीवानी मामलों में भी पैरवी करते हैं।',
   'He is Ex Chief Legal Aid Defence Counsel, Dehradun. Judgements of the Dehradun courts record his appearance in that office, defending accused persons entitled to representation through the legal aid defence counsel system.':
     'वे पूर्व चीफ लीगल एड डिफेन्स काउन्सिल, देहरादून हैं। देहरादून के न्यायालयों के निर्णयों में इस पद पर उनकी उपस्थिति अंकित है, जिसमें उन्होंने विधिक सहायता बचाव अधिवक्ता प्रणाली के अंतर्गत प्रतिनिधित्व के हकदार अभियुक्तों की पैरवी की।',
   'The judgements published on this website span charges under the Indian Penal Code and the POCSO Act, as well as a criminal appeal under the Wildlife (Protection) Act, 1972. Each concluded in an acquittal or in a conviction being set aside on appeal.':

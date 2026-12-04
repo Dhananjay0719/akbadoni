@@ -31,7 +31,7 @@ export default {
     noVoice: 'इस उपकरण पर हिन्दी की आवाज़ उपलब्ध नहीं है।',
     progress: (a, b) => `अंश ${a} / ${b}`,
   },
-  call: { label: 'कॉल करें', aria: (p) => `${p} पर कॉल करें`, email: 'ई-मेल', mailAria: (e) => `${e} पर लिखें` },
+  call: { label: 'कॉल करें', aria: (p) => `${p} पर कॉल करें`, email: 'ई-मेल', mailAria: (e) => `${e} पर लिखें`, map: 'गूगल मैप्स पर कार्यालय', instagram: 'इंस्टाग्राम' },
   intro: { skip: 'छोड़ें', label: 'आरंभ' },
   hero: {
     experience: (y) => `${y}+ वर्षों का विधिक अनुभव`,

@@ -2,13 +2,13 @@
   "name": "Ajay Kumar Badoni",
   "honorific": "Adv.",
   "designation": "Advocate",
-  "experienceYears": 25,
+  "experienceYears": 35,
   "location": "Vikasnagar & Dehradun, Uttarakhand",
-  "heroStatement": "Over twenty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.",
+  "heroStatement": "Over thirty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.",
   "principle": "The law presumes innocence. The prosecution must prove its case beyond reasonable doubt — and the defence exists to hold it to that standard.",
   "highlights": [
     {
-      "value": "25+",
+      "value": "35+",
       "label": "Years of legal practice"
     },
     {
@@ -26,7 +26,7 @@
     }
   ],
   "bio": [
-    "Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than twenty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand. Criminal trials and appeals are at the centre of his work, including cases before the Special and Fast Track Courts that try offences under the Protection of Children from Sexual Offences (POCSO) Act. He also appears in family court, land and property, information technology and other civil matters.",
+    "Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than thirty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand. Criminal trials and appeals are at the centre of his work, including cases before the Special and Fast Track Courts that try offences under the Protection of Children from Sexual Offences (POCSO) Act. He also appears in family court, land and property, information technology and other civil matters.",
     "He is Ex Chief Legal Aid Defence Counsel, Dehradun. Judgements of the Dehradun courts record his appearance in that office, defending accused persons entitled to representation through the legal aid defence counsel system.",
     "The judgements published on this website span charges under the Indian Penal Code and the POCSO Act, as well as a criminal appeal under the Wildlife (Protection) Act, 1972. Each concluded in an acquittal or in a conviction being set aside on appeal."
   ],
@@ -49,11 +49,11 @@
     "email": "akbadoni1971@gmail.com",
     "address": "",
     "hours": "",
-    "mapUrl": ""
+    "mapUrl": "https://maps.app.goo.gl/zgtNRkjRHe5L8oHe9"
   },
   "social": {
     "youtube": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/badoniajaykumar",
     "linkedin": "",
     "facebook": "",
     "x": ""
@@ -172,5 +172,5 @@
       "published": true
     }
   ],
-  "contentVersion": 3
+  "contentVersion": 4
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChamberFrame, Halo } from './HeroFrame';
-import { ArrowRight, Mail, Phone } from '../components/Icons';
+import { ArrowRight, Mail, MapPin, Phone } from '../components/Icons';
 import { useLang } from '../lib/i18n';
 import { finePointer, gsap, onStage, useMotion } from '../lib/motion';
 import { telHref } from '../lib/format';
@@ -188,11 +188,19 @@ export default function Hero({ s }) {
           <ul className="hero-contact">
             {contact.phone && <li className="hero-fade"><a href={telHref(contact.phone)} aria-label={c.call.aria(contact.phone)}><Phone className="h-4 w-4" /><span>{contact.phone}</span></a></li>}
             {contact.email && <li className="hero-fade"><a href={`mailto:${contact.email}`} aria-label={c.call.mailAria(contact.email)}><Mail className="h-4 w-4" /><span>{contact.email}</span></a></li>}
+            {contact.mapUrl && <li className="hero-fade"><a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.call.map} (${c.common.newTab})`}><MapPin className="h-4 w-4" /><span>{c.call.map}</span></a></li>}
           </ul>
         </div>
 
         <div className="hero-foot hero-fade">
-          <span className="caps">{s.location}</span>
+          {contact.mapUrl ? (
+            <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hero-place caps" aria-label={`${s.location}: ${c.call.map} (${c.common.newTab})`}>
+              <MapPin className="h-3.5 w-3.5" />
+              {s.location}
+            </a>
+          ) : (
+            <span className="caps">{s.location}</span>
+          )}
           <span className="hero-scroll caps" aria-hidden="true">{c.common.scroll}<i /></span>
         </div>
       </div>
