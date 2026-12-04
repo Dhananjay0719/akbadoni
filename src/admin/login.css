@@ -1,0 +1,39 @@
+.lockplate {
+  position: relative;
+  width: min(100%, 26.5rem);
+  padding: 2.4rem 2.2rem 2.2rem;
+  border: 1px solid rgba(207, 170, 99, 0.5);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 90% 60% at 30% 0%, rgba(226, 200, 139, 0.13), transparent 70%),
+    linear-gradient(160deg, rgba(24, 37, 31, 0.94), rgba(9, 14, 12, 0.96));
+  box-shadow: inset 0 0 0 5px rgba(7, 12, 10, 0.6), inset 0 0 0 6px rgba(207, 170, 99, 0.22), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+  transition: opacity 0.6s var(--court), transform 0.6s var(--court);
+}
+.screw { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(45deg, transparent 44%, #3f2c0c 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #fff3cf, #b48a45 50%, #5a4119); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); transition: rotate 0.7s var(--swing); }
+.screw:nth-of-type(1) { left: 14px; top: 14px; }
+.screw:nth-of-type(2) { right: 14px; top: 14px; rotate: 60deg; }
+.screw:nth-of-type(3) { left: 14px; bottom: 14px; rotate: 100deg; }
+.screw:nth-of-type(4) { right: 14px; bottom: 14px; rotate: 20deg; }
+.lock-escutcheon { display: block; width: 3.1rem; }
+.lock-escutcheon svg { display: block; width: 100%; overflow: visible; }
+.lock-shackle { fill: none; stroke: #d9bb7c; stroke-width: 5; stroke-linecap: round; transform-origin: 43px 36px; transition: transform 0.55s var(--swing); }
+.lock-body { fill: #c49b52; stroke: #f0dcab; stroke-width: 1; }
+.lock-keyhole { fill: #1a1206; transform-origin: 30px 50px; transition: transform 0.4s var(--swing); }
+.lockplate:focus-within .lock-keyhole { transform: scale(1.06); }
+.is-unlocked .lock-keyhole { transform: rotate(90deg); }
+.is-unlocked .lock-shackle { transform: translateY(-9px) rotateY(38deg); transition-delay: 0.22s; }
+.is-unlocked .screw { rotate: 240deg; }
+.is-unlocked.lockplate { opacity: 0; transform: translateY(26px) scale(0.97); transition-delay: 0.35s; pointer-events: none; }
+.lock-label { display: block; margin-bottom: 0.35rem; font-size: 0.86rem; font-weight: 500; letter-spacing: 0.06em; color: rgba(243, 238, 226, 0.78); }
+html[lang^='hi'] .lock-label { font-size: 0.96rem; letter-spacing: 0; }
+.lock-field { display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.95rem; border: 1px solid rgba(226, 200, 139, 0.32); border-radius: 3px; background: rgba(4, 8, 6, 0.55); color: #faf7f0; font-size: 1.04rem; transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s; }
+.lock-field:hover { border-color: rgba(226, 200, 139, 0.55); }
+.lock-field:focus { outline: none; border-color: #e2c88b; background: rgba(4, 8, 6, 0.8); box-shadow: 0 0 0 3px rgba(207, 170, 99, 0.24); }
+.lock-field:-webkit-autofill { -webkit-text-fill-color: #faf7f0; -webkit-box-shadow: inset 0 0 0 60px #14201b; caret-color: #faf7f0; }
+.lock-eye { position: absolute; right: 2px; top: 50%; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; translate: 0 -50%; color: rgba(243, 238, 226, 0.6); transition: color 0.3s; }
+.lock-eye:hover { color: #e2c88b; }
+.lock-check { width: 1.25rem; height: 1.25rem; accent-color: #cfaa63; }
+.lock-note { margin-top: 1rem; padding: 0.7rem 0.95rem; border-left: 3px solid #cfaa63; background: rgba(207, 170, 99, 0.12); font-size: 0.96rem; color: #f3eee2; }
+.lock-note.is-error { border-color: #d98a82; background: rgba(142, 42, 43, 0.32); color: #fbe9e6; }
+@media (max-width: 420px) { .lockplate { padding: 1.9rem 1.4rem 1.6rem; } }

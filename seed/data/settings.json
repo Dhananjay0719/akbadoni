@@ -1,0 +1,176 @@
+{
+  "name": "Ajay Kumar Badoni",
+  "honorific": "Adv.",
+  "designation": "Advocate",
+  "experienceYears": 25,
+  "location": "Vikasnagar & Dehradun, Uttarakhand",
+  "heroStatement": "Over twenty-five years at the Bar in Vikasnagar and Dehradun: criminal trials and appeals, family court, land and IT matters.",
+  "principle": "The law presumes innocence. The prosecution must prove its case beyond reasonable doubt — and the defence exists to hold it to that standard.",
+  "highlights": [
+    {
+      "value": "25+",
+      "label": "Years of legal practice"
+    },
+    {
+      "value": "Hundreds",
+      "label": "Criminal matters conducted"
+    },
+    {
+      "value": "Vikasnagar",
+      "label": "and Dehradun courts — trial and appellate practice"
+    },
+    {
+      "value": "",
+      "label": "Criminal, Family, Land & IT Matters",
+      "note": "Trial & appellate practice"
+    }
+  ],
+  "bio": [
+    "Ajay Kumar Badoni is an advocate from Vikasnagar, Dehradun, with more than twenty-five years of legal practice before the courts at Vikasnagar and Dehradun, Uttarakhand. Criminal trials and appeals are at the centre of his work, including cases before the Special and Fast Track Courts that try offences under the Protection of Children from Sexual Offences (POCSO) Act. He also appears in family court, land and property, information technology and other civil matters.",
+    "He is Ex Chief Legal Aid Defence Counsel, Dehradun. Judgements of the Dehradun courts record his appearance in that office, defending accused persons entitled to representation through the legal aid defence counsel system.",
+    "The judgements published on this website span charges under the Indian Penal Code and the POCSO Act, as well as a criminal appeal under the Wildlife (Protection) Act, 1972. Each concluded in an acquittal or in a conviction being set aside on appeal."
+  ],
+  "roles": [
+    "Ex Chief Legal Aid Defence Counsel, Dehradun"
+  ],
+  "courts": [
+    "Courts at Vikasnagar, including the Court of the Additional Sessions Judge, Vikasnagar",
+    "Sessions Courts, Dehradun",
+    "Special Courts (POCSO) and Fast Track Special Courts, Dehradun",
+    "Family, civil and revenue courts at Vikasnagar and Dehradun"
+  ],
+  "education": [],
+  "enrolment": "",
+  "associations": [],
+  "publications": [],
+  "contact": {
+    "phone": "+91 94120 09051",
+    "whatsapp": "",
+    "email": "akbadoni1971@gmail.com",
+    "address": "",
+    "hours": "",
+    "mapUrl": ""
+  },
+  "social": {
+    "youtube": "",
+    "instagram": "",
+    "linkedin": "",
+    "facebook": "",
+    "x": ""
+  },
+  "practiceAreas": [
+    {
+      "id": "criminal-trials",
+      "title": "Criminal Defence",
+      "description": "Defence of the accused before the Magistrates’ and Sessions Courts — from the framing of charges, through the examination and cross-examination of witnesses, to final arguments and judgement.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "family-court",
+      "title": "Family Court Matters",
+      "description": "Divorce and judicial separation, maintenance, custody and guardianship of children, restitution of conjugal rights, and proceedings under the Protection of Women from Domestic Violence Act, 2005.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "land-property",
+      "title": "Land & Property Matters",
+      "description": "Title, possession and boundary disputes, partition suits, declarations and injunctions, and mutation and demarcation proceedings before the revenue authorities.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "it-cyber",
+      "title": "IT & Cyber Matters",
+      "description": "Matters under the Information Technology Act, 2000 — online fraud, identity theft, unauthorised access, and offences involving social media, electronic communication and digital evidence.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "pocso",
+      "title": "POCSO & Sexual Offences",
+      "description": "Defence in trials before the Special and Fast Track Courts under the Protection of Children from Sexual Offences Act, 2012 and the corresponding provisions of the Indian Penal Code.",
+      "legalArea": "POCSO & Sexual Offences, Sexual Offences",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "serious-offences",
+      "title": "Serious Offences under the IPC",
+      "description": "Trials involving grave charges under the Indian Penal Code, including attempt to murder and mischief by fire.",
+      "legalArea": "Offences Against the Body, Offences Against Property",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "criminal-appeals",
+      "title": "Criminal Appeals",
+      "description": "Appeals against conviction and sentence, including appeals arising under special statutes such as the Wildlife (Protection) Act, 1972.",
+      "legalArea": "Criminal Appeal",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "bail",
+      "title": "Bail & Anticipatory Bail",
+      "description": "Applications for regular and anticipatory bail before the courts at Vikasnagar and Dehradun.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "ndps",
+      "title": "NDPS Act Cases",
+      "description": "Defence in cases under the Narcotic Drugs and Psychotropic Substances Act.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "white-collar",
+      "title": "Economic & White-Collar Offences",
+      "description": "Defence in cases of cheating, fraud, criminal breach of trust and economic offences.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "civil-other",
+      "title": "Civil & Other Matters",
+      "description": "Civil suits and injunctions, cheque dishonour under Section 138 of the Negotiable Instruments Act, motor accident claims, consumer disputes, legal notices and drafting.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "legal-aid",
+      "title": "Legal Aid Defence",
+      "description": "Experience as Ex Chief Legal Aid Defence Counsel, Dehradun, of defending accused persons entitled to legal aid — so that the right to a defence does not depend on the ability to pay.",
+      "legalArea": "",
+      "note": "",
+      "published": true
+    },
+    {
+      "id": "matrimonial",
+      "title": "Domestic & Matrimonial Matters",
+      "description": "Criminal proceedings arising from matrimonial disputes, including cases under Section 498A IPC and the Protection of Women from Domestic Violence Act.",
+      "legalArea": "",
+      "note": "Carried over from the previous website. Not yet verified — publish once confirmed.",
+      "published": false
+    },
+    {
+      "id": "writs",
+      "title": "Constitutional & Writ Petitions",
+      "description": "Writ petitions for the protection of fundamental rights.",
+      "legalArea": "",
+      "note": "Carried over from the previous website. Not yet verified — publish once confirmed.",
+      "published": false
+    }
+  ],
+  "contentVersion": 2
+}

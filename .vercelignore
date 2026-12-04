@@ -1,0 +1,13 @@
+node_modules
+storage
+_archive
+assets
+judgements
+insta_page.png
+.env
+.env.*
+tests
+seed/uploads
+.agents
+.claude
+skills-lock.json

@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+server/template.html
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Local data (the JSON store used in development)
+storage/
+
+# Not part of the website: personal files, reference material, tool settings
+_archive/
+insta_page.png
+.agents/
+.claude/
+skills-lock.json
+.vscode/
+
+# Judgement PDFs stay out of this public repository: most are POCSO cases, and a document
+# withdrawn from the website must not live on in git history. They are kept in this folder
+# and in Vercel Blob, which serves the live site.
+judgements/
+seed/uploads/judgements/
+
+# System files
+.DS_Store
+*.log
