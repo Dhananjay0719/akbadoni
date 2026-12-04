@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Emblem from './Emblem';
 import LangToggle from './LangToggle';
 import { ListenButton } from './ListenBar';
+import { features } from '../lib/features';
 import { Mail, Phone } from './Icons';
 import { useLang } from '../lib/i18n';
 import { navItems, useSite } from '../lib/site';
@@ -55,7 +56,7 @@ export default function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <ListenButton className="max-sm:!hidden" />
+            {features.listen && <ListenButton className="max-sm:!hidden" />}
             <LangToggle />
             {contact.phone && (
               <a href={telHref(contact.phone)} className="header-call max-sm:!hidden" aria-label={c.call.aria(contact.phone)}>
@@ -88,7 +89,7 @@ export default function Header() {
           <div className="menu-foot" style={{ '--i': items.length }}>
             {contact.phone && <a href={telHref(contact.phone)} className="flex items-center gap-3 text-[1.15rem] text-gold-200"><Phone className="h-5 w-5" />{contact.phone}</a>}
             {contact.email && <a href={`mailto:${contact.email}`} className="flex items-center gap-3 break-all text-ivory-100/75"><Mail className="h-5 w-5 shrink-0" />{contact.email}</a>}
-            <ListenButton withLabel className="self-start sm:!hidden" />
+            {features.listen && <ListenButton withLabel className="self-start sm:!hidden" />}
           </div>
         </nav>
       </div>

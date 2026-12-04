@@ -3,6 +3,7 @@ import Guilloche from '../components/Guilloche';
 import { ArrowRight } from '../components/Icons';
 import JudgementCard from '../components/JudgementCard';
 import Split from '../components/Split';
+import { ChamberFrame } from '../home/HeroFrame';
 import { PageHeader, Reveal } from '../components/ui';
 import { useLang } from '../lib/i18n';
 import { roman } from '../lib/format';
@@ -52,7 +53,11 @@ export default function About() {
   const ref = useMotion(({ q, reduced }) => {
     if (reduced) return undefined;
     const p = q('.profile-portrait');
-    gsap.fromTo(q('.profile-portrait img'), { yPercent: 8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, scrollTrigger: { trigger: p, start: 'top 82%', once: true } });
+    const enter = { trigger: p, start: 'top 82%', once: true };
+    // the photograph rises into place as its gilt moulding is drawn and the keystone set
+    gsap.fromTo(q('.profile-frame'), { yPercent: 6, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, scrollTrigger: enter });
+    gsap.fromTo(q('.profile-frame .hf-draw'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.9, ease: 'power2.inOut', stagger: 0.06, delay: 0.25, scrollTrigger: enter });
+    gsap.fromTo(q('.profile-frame .hf-key'), { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(2)', delay: 0.2, scrollTrigger: enter });
     gsap.to(q('.profile-ring'), { rotate: 60, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: 1 } });
     return undefined;
   });
@@ -73,15 +78,9 @@ export default function About() {
           <aside className="lg:col-span-4">
             <figure className="profile-portrait lg:sticky lg:top-28">
               <div className="profile-ring" aria-hidden="true"><Guilloche preset="outer" tone="gold" width={0.6} opacity={0.65} className="w-full" /></div>
-              <img
-                src="/images/portrait/cutout-640.webp"
-                srcSet="/images/portrait/cutout-640.webp 640w, /images/portrait/cutout-1080.webp 1080w"
-                sizes="(min-width: 1024px) 30vw, 80vw"
-                alt={c.hero.portrait(s.name)}
-                width="1580"
-                height="2030"
-                decoding="async"
-              />
+              <div className="profile-frame">
+                <ChamberFrame alt={c.hero.chamber(s.name)} still sizes="(min-width: 1024px) 24rem, 82vw" />
+              </div>
               <figcaption className="profile-plate">
                 <span className="block font-name text-[1.45rem] leading-tight">{s.name}</span>
                 {s.roles?.[0] && <span className="mt-1 block text-[0.86rem] leading-snug">{s.roles[0]}</span>}

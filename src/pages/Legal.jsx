@@ -2,13 +2,15 @@ import { PageHeader, Reveal } from '../components/ui';
 import { useLang } from '../lib/i18n';
 import { usePageMeta } from '../lib/hooks';
 import { useSite } from '../lib/site';
+import { features } from '../lib/features';
 
 function Prose({ body }) {
   return (
     <section className="paper py-16 sm:py-24">
       <div className="wrap">
         <div className="max-w-[44rem]">
-          {body.map(([tag, content], i) => {
+          {/* an entry may name a feature (third item): it is shown only while that feature is on */}
+          {body.filter(([, , feature]) => !feature || features[feature]).map(([tag, content], i) => {
             if (tag === 'h2') return <Reveal as="h2" key={i} className="mt-14 text-[2rem] text-ink-900">{content}</Reveal>;
             if (tag === 'ul') {
               return (
