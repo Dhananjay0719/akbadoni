@@ -5,6 +5,8 @@ import { parseYouTubeUrl, youTubeEmbedUrl } from '../shared/youtube.js';
 import { mediaSchema, enquirySchema, judgementSchema, settingsSchema } from '../server/schemas.js';
 import { createToken, currentAdmin, hashPassword } from '../server/auth.js';
 import { config } from '../server/config.js';
+import { migrateContent, V3 } from '../server/migrations.js';
+import { hindi } from '../src/i18n/content.hi.js';
 
 test('YouTube: accepts standard URL forms', () => {
   for (const u of [
@@ -113,4 +115,30 @@ test('seed: every judgement is complete, with a PDF that starts with %PDF- where
   }
   assert.equal(new Set(rows.map((r) => r.slug)).size, rows.length, 'unique slugs');
   assert.equal(new Set(rows.map((r) => r.legacyFile)).size, 22, 'every original file mapped once');
+});
+
+test('content v3: the unverified writ petitions area becomes Gangster Act, published', () => {
+  const writs = { id: 'writs', title: V3.was.title, description: V3.was.description, legalArea: '', note: 'Carried over from the previous website. Not yet verified — publish once confirmed.', published: false };
+  const bail = { id: 'bail', title: 'Bail', description: 'B', legalArea: '', note: '', published: true };
+  const v2 = { name: 'N', contentVersion: 2, practiceAreas: [bail, writs], hi: { practiceAreas: { writs: { title: 'रिट' }, bail: { title: 'ज़मानत' } } } };
+  const v3 = migrateContent(v2);
+  assert.equal(v3.contentVersion, 3);
+  assert.deepEqual(v3.practiceAreas.map((a) => a.id), ['bail', 'gangster-act']); // in the old area's place
+  assert.deepEqual(v3.practiceAreas[1], V3.area);
+  assert.equal(v3.practiceAreas[1].published, true);
+  assert.deepEqual(Object.keys(v3.hi.practiceAreas), ['bail']);
+  assert.equal(migrateContent(v3), null); // runs once
+
+  // an area the admin has edited (or removed) is left exactly as it is
+  const edited = migrateContent({ ...v2, practiceAreas: [bail, { ...writs, title: 'Writs (edited)' }] });
+  assert.deepEqual(edited.practiceAreas.map((a) => a.title), ['Bail', 'Writs (edited)']);
+  assert.deepEqual(migrateContent({ ...v2, practiceAreas: [bail] }).practiceAreas, [bail]);
+});
+
+test('content v3: the seed carries the new area, and its Hindi is built in', () => {
+  const seed = JSON.parse(fs.readFileSync(new URL('../seed/data/settings.json', import.meta.url), 'utf8'));
+  assert.equal(seed.contentVersion, 3);
+  assert.deepEqual(seed.practiceAreas.find((a) => a.id === 'gangster-act'), V3.area);
+  assert.ok(!seed.practiceAreas.some((a) => a.id === 'writs'));
+  for (const k of ['title', 'description']) assert.match(hindi(V3.area[k]), /[ऀ-ॿ]/);
 });

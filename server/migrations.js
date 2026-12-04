@@ -150,11 +150,45 @@ function sortKeys(v) {
   return v;
 }
 
-export const CONTENT_VERSION = 2;
+// ── Version 3 · December 2026 ───────────────────────────────────────────────
+// The unverified "Constitutional & Writ Petitions" area becomes Gangster Act cases, published, in
+// the owner's words. Only while the old area still holds its original title and description.
+export const V3 = {
+  was: { id: 'writs', title: 'Constitutional & Writ Petitions', description: 'Writ petitions for the protection of fundamental rights.' },
+  area: {
+    id: 'gangster-act',
+    title: 'Gangster Act',
+    description:
+      'Gangster Act cases involve prosecutions, gang-chart approvals, property attachments, and court challenges under laws like the Uttar Pradesh Gangsters and Anti-Social Activities (Prevention) Act, 1986 and its 2021 Rules, which target organized crime and anti-social activities for temporary gain or public disturbance.',
+    legalArea: '',
+    note: '',
+    published: true,
+  },
+};
 
-/** Returns updated settings, or null when nothing needs to change. */
+function toV3(s) {
+  const areas = s.practiceAreas || [];
+  const i = areas.findIndex((a) => a.id === V3.was.id);
+  const old = areas[i];
+  if (!old || old.title !== V3.was.title || old.description !== V3.was.description || areas.some((a) => a.id === V3.area.id)) return s;
+  const next = { ...s, practiceAreas: areas.map((a, j) => (j === i ? { ...V3.area } : a)) };
+  // Hindi kept for the old area (by its id) no longer belongs to anything
+  if (next.hi?.practiceAreas?.[V3.was.id]) {
+    const hiAreas = { ...next.hi.practiceAreas };
+    delete hiAreas[V3.was.id];
+    next.hi = { ...next.hi, practiceAreas: hiAreas };
+  }
+  return next;
+}
+
+export const CONTENT_VERSION = 3;
+
+/** Returns updated settings, or null when nothing needs to change. Each update runs once, in order. */
 export function migrateContent(settings) {
   const from = Number(settings.contentVersion) || 1;
   if (from >= CONTENT_VERSION) return null;
-  return { ...toV2(settings), contentVersion: CONTENT_VERSION };
+  let next = settings;
+  if (from < 2) next = toV2(next);
+  if (from < 3) next = toV3(next);
+  return { ...next, contentVersion: CONTENT_VERSION };
 }

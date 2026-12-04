@@ -137,6 +137,9 @@ export const memory = {
   'Domestic & Matrimonial Matters': 'घरेलू एवं वैवाहिक मामले',
   'Criminal proceedings arising from matrimonial disputes, including cases under Section 498A IPC and the Protection of Women from Domestic Violence Act.':
     'वैवाहिक विवादों से उत्पन्न फौजदारी कार्यवाहियाँ, जिनमें धारा 498ए भा.दं.सं. तथा घरेलू हिंसा से महिलाओं का संरक्षण अधिनियम के मामले सम्मिलित हैं।',
+  'Gangster Act': 'गैंगस्टर अधिनियम',
+  'Gangster Act cases involve prosecutions, gang-chart approvals, property attachments, and court challenges under laws like the Uttar Pradesh Gangsters and Anti-Social Activities (Prevention) Act, 1986 and its 2021 Rules, which target organized crime and anti-social activities for temporary gain or public disturbance.':
+    'गैंगस्टर अधिनियम के मामलों में अभियोजन, गैंग चार्ट का अनुमोदन, संपत्ति की कुर्की तथा न्यायालय में चुनौतियाँ सम्मिलित हैं — उत्तर प्रदेश गिरोहबन्द और समाज विरोधी क्रियाकलाप (निवारण) अधिनियम, 1986 एवं उसकी 2021 की नियमावली जैसे कानूनों के अंतर्गत, जो अस्थायी लाभ या सार्वजनिक अशांति के लिए किए जाने वाले संगठित अपराध एवं समाज विरोधी गतिविधियों को लक्षित करते हैं।',
   'Constitutional & Writ Petitions': 'संवैधानिक एवं रिट याचिकाएँ',
   'Writ petitions for the protection of fundamental rights.': 'मौलिक अधिकारों की रक्षा हेतु रिट याचिकाएँ।',
 

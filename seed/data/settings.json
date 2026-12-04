@@ -164,13 +164,13 @@
       "published": false
     },
     {
-      "id": "writs",
-      "title": "Constitutional & Writ Petitions",
-      "description": "Writ petitions for the protection of fundamental rights.",
+      "id": "gangster-act",
+      "title": "Gangster Act",
+      "description": "Gangster Act cases involve prosecutions, gang-chart approvals, property attachments, and court challenges under laws like the Uttar Pradesh Gangsters and Anti-Social Activities (Prevention) Act, 1986 and its 2021 Rules, which target organized crime and anti-social activities for temporary gain or public disturbance.",
       "legalArea": "",
-      "note": "Carried over from the previous website. Not yet verified — publish once confirmed.",
-      "published": false
+      "note": "",
+      "published": true
     }
   ],
-  "contentVersion": 2
+  "contentVersion": 3
 }

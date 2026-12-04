@@ -14,7 +14,7 @@ const A = {
   aid: ['M32 24c-5-4-8-7-8-10 0-5 6-5 8-1 2-4 8-4 8 1 0 3-3 6-8 10z', 'M6 40l10-6c4-2 8 0 12 2h8c4 0 4 6 0 6h-9', 'M36 41l12-7c4-2 8 2 5 6L38 52c-3 2-6 2-9 1l-13-4-4 3', 'M6 38l8 16'],
   scale: ['M32 8v42M22 56h20M26 50h12v6', 'M10 18c8-5 16-1 22-2s14-3 22 2', 'M10 18 4 34M10 18l6 16M3 34h14c0 5-3 7-7 7s-7-2-7-7zM54 18l-6 16M54 18l6 16M47 34h14c0 5-3 7-7 7s-7-2-7-7z'],
 };
-const BY_ID = { 'criminal-trials': 'gavel', 'family-court': 'family', 'land-property': 'land', 'it-cyber': 'it', pocso: 'shield', 'serious-offences': 'serious', 'criminal-appeals': 'appeal', bail: 'bail', ndps: 'ndps', 'white-collar': 'economic', 'civil-other': 'civil', 'legal-aid': 'aid', matrimonial: 'family', writs: 'scale' };
+const BY_ID = { 'criminal-trials': 'gavel', 'family-court': 'family', 'land-property': 'land', 'it-cyber': 'it', pocso: 'shield', 'serious-offences': 'serious', 'criminal-appeals': 'appeal', bail: 'bail', ndps: 'ndps', 'white-collar': 'economic', 'civil-other': 'civil', 'legal-aid': 'aid', matrimonial: 'family', writs: 'scale', 'gangster-act': 'scale' };
 const BY_WORD = [[/family|matrimon|divorce/i, 'family'], [/land|property|revenue/i, 'land'], [/\bit\b|cyber|technology/i, 'it'], [/bail/i, 'bail'], [/appeal/i, 'appeal'], [/ndps|drug/i, 'ndps'], [/econom|fraud|tax|bank/i, 'economic'], [/civil|contract|consumer/i, 'civil'], [/aid/i, 'aid'], [/crim/i, 'gavel']];
 
 export default function AreaIcon({ area, className = 'h-12 w-12' }) {
