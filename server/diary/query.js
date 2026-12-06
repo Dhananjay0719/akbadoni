@@ -61,7 +61,7 @@ export function searchOf(rows, q, today, limit = 40) {
   const loose = normaliseCaseNo(q);
   const hits = new Set(
     rows
-      .filter((r) => [r.party, r.caseNo, r.court].some((x) => x.toLowerCase().includes(needle)) || (loose.length > 1 && normaliseCaseNo(r.caseNo).includes(loose)))
+      .filter((r) => [r.party, r.caseNo, r.court, r.section].some((x) => (x || '').toLowerCase().includes(needle)) || (loose.length > 1 && normaliseCaseNo(r.caseNo).includes(loose)))
       .map((r) => r.caseId),
   );
   return tails(rows.filter((r) => hits.has(r.caseId)))

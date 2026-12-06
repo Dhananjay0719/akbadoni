@@ -6,7 +6,7 @@ export const RESOLVED = 'Resolved';
 export const DEFAULT_STAGES = ['Appearance', 'Evidence', 'Argument', RESOLVED];
 export const MAX_STAGES = 30;
 
-export const LIMITS = { court: 160, caseNo: 120, party: 240, stage: 40 };
+export const LIMITS = { court: 160, caseNo: 120, party: 240, section: 200, stage: 40 };
 
 const TZ = 'Asia/Kolkata';
 const fmtIN = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });

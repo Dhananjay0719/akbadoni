@@ -27,11 +27,12 @@ export const SCHEMA = `
     updated_at timestamptz not null default now(),
     unique (case_id, date)
   );
+  alter table diary_entries add column if not exists section text not null default '';
   create index if not exists diary_entries_page on diary_entries (date, position);
   create table if not exists diary_meta (id int primary key, data jsonb not null);
 `;
 
-const COL = { caseId: 'case_id', date: 'date', prevDate: 'prev_date', court: 'court', caseNo: 'case_no', party: 'party', stage: 'stage', nextDate: 'next_date', auto: 'auto', position: 'position' };
+const COL = { caseId: 'case_id', date: 'date', prevDate: 'prev_date', court: 'court', caseNo: 'case_no', party: 'party', section: 'section', stage: 'stage', nextDate: 'next_date', auto: 'auto', position: 'position' };
 
 const toRow = (r) =>
   r && {
@@ -42,6 +43,7 @@ const toRow = (r) =>
     court: r.court,
     caseNo: r.case_no,
     party: r.party,
+    section: r.section ?? '',
     stage: r.stage,
     nextDate: r.next_date,
     auto: r.auto,
@@ -73,7 +75,7 @@ function txOver(query) {
       return toRow(r) || null;
     },
     async insert(row) {
-      const full = { prevDate: '', nextDate: '', auto: false, ...row, caseId: row.caseId || newId() };
+      const full = { prevDate: '', nextDate: '', section: '', auto: false, ...row, caseId: row.caseId || newId() };
       const keys = Object.keys(COL);
       const [r] = await query(
         `insert into diary_entries (id, case_key, ${keys.map((k) => COL[k]).join(', ')})
@@ -177,7 +179,7 @@ export const store = {
          from diary_entries e
          where e.case_id in (
            select case_id from diary_entries
-           where party ilike $1 or case_no ilike $1 or court ilike $1 or ($3 <> '' and case_key like $3))
+           where party ilike $1 or case_no ilike $1 or court ilike $1 or section ilike $1 or ($3 <> '' and case_key like $3))
          order by e.case_id, e.date desc) t
        order by date desc limit $4`,
       [like(text), today, key.length > 1 ? like(key) : '', limit],

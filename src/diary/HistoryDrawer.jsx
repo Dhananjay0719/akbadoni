@@ -75,7 +75,7 @@ export default function HistoryDrawer({ caseId, onClose }) {
         {last && (
           <>
             <h2>{last.party || last.caseNo}</h2>
-            <p className="d-drawer-sub">{[last.party && last.caseNo, last.court].filter(Boolean).join(' · ')}</p>
+            <p className="d-drawer-sub">{[last.party && last.caseNo, last.section, last.court].filter(Boolean).join(' · ')}</p>
             <ol className="d-chain">
               {list.map((r) => (
                 <li key={r.id} className={`${r.date === today ? 'is-today' : ''} ${r.date > today ? 'is-ahead' : ''} ${r.stage === RESOLVED ? 'is-resolved' : ''}`}>

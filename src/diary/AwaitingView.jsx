@@ -40,10 +40,10 @@ export default function AwaitingView() {
         {error && <p className="d-fail" role="alert">{error}</p>}
         {rows && rows.length > 0 && (
           <table className="d-table" role="table" aria-label={t.awaiting.title}>
-            <colgroup><col className="w-no w-no-wide" /><col className="w-prev" /><col className="w-court" /><col className="w-case" /><col className="w-party" /><col className="w-stage" /><col className="w-next" /><col className="w-menu" /></colgroup>
+            <colgroup><col className="w-no w-no-wide" /><col className="w-prev" /><col className="w-court" /><col className="w-case" /><col className="w-party" /><col className="w-section" /><col className="w-stage" /><col className="w-next" /><col className="w-menu" /></colgroup>
             <thead role="rowgroup">
               <tr role="row">
-                {[[t.awaiting.listed, 'c-no'], [C.prev, 'c-prev'], [C.court, 'c-court'], [C.caseNo, 'c-case'], [C.party, 'c-party'], [C.stage, 'c-stage'], [C.next, 'c-next']].map(([label, k]) => <th key={k} role="columnheader" scope="col" className={k}>{label}</th>)}
+                {[[t.awaiting.listed, 'c-no'], [C.prev, 'c-prev'], [C.court, 'c-court'], [C.caseNo, 'c-case'], [C.party, 'c-party'], [C.section, 'c-section'], [C.stage, 'c-stage'], [C.next, 'c-next']].map(([label, k]) => <th key={k} role="columnheader" scope="col" className={k}>{label}</th>)}
                 <th role="columnheader" scope="col" className="c-menu"><span className="sr-only">{t.nav.more}</span></th>
               </tr>
             </thead>

@@ -43,7 +43,7 @@ function txOver(draft) {
     findRunning: async (caseNo) => q.runningByCaseNo(rows, caseNo),
     async insert(row) {
       const now = new Date().toISOString();
-      const full = { id: newId(), prevDate: '', nextDate: '', auto: false, ...row, caseId: row.caseId || newId(), createdAt: now, updatedAt: now };
+      const full = { id: newId(), prevDate: '', nextDate: '', section: '', auto: false, ...row, caseId: row.caseId || newId(), createdAt: now, updatedAt: now };
       rows.push(full);
       return full;
     },

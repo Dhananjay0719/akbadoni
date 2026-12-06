@@ -74,7 +74,7 @@ export default function SearchView() {
                 <li key={r.caseId}>
                   <button type="button" className="d-hit" onClick={() => openHistory(r.caseId)}>
                     <b>{r.party || r.caseNo}</b>
-                    <span>{[r.party && r.caseNo, r.court].filter(Boolean).join(' · ')}</span>
+                    <span>{[r.party && r.caseNo, r.section, r.court].filter(Boolean).join(' · ')}</span>
                   </button>
                   <StageTag stage={r.stage} />
                   <button type="button" className="d-hit-date" onClick={() => goDay(when)}>

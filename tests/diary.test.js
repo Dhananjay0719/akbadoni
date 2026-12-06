@@ -246,3 +246,15 @@ test('pdf: a page in English and Hindi', async () => {
 test.after(async () => {
   if (process.env.DATABASE_URL) await (await import('../server/store/pg.js')).db().end();
 });
+
+test('the section is kept, carried to the next date, corrected forward and searchable', async () => {
+  const e = await add({ section: '302, 307 IPC', nextDate: '2026-12-18' });
+  assert.equal(e.section, '302, 307 IPC');
+  const [next] = await diary.day('2026-12-18');
+  assert.equal(next.section, '302, 307 IPC');
+  await up(e.id, { section: '304 IPC' });
+  assert.equal((await diary.day('2026-12-18'))[0].section, '304 IPC'); // correction carries forward
+  assert.deepEqual((await diary.search('304', TODAY)).map((x) => x.caseNo), [base.caseNo]);
+  await fails(up(e.id, { section: 'x'.repeat(201) }), 'invalid');
+  assert.equal((await add({ caseNo: 'CC 1/2026', party: 'No section' })).section, '');
+});

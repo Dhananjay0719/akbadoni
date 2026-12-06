@@ -30,8 +30,8 @@ export class DiaryError extends Error {
 
 // eslint-disable-next-line no-control-regex -- stripping control characters is the point
 const CTRL = /[\u0000-\u001F\u007F]/g;
-const TEXT = ['court', 'caseNo', 'party'];
-const LABEL = { court: 'Court', caseNo: 'Case No', party: 'Party Name', stage: 'Stage', date: 'Date', prevDate: 'Previous Date', nextDate: 'Next Date' };
+const TEXT = ['court', 'caseNo', 'party', 'section'];
+const LABEL = { court: 'Court', caseNo: 'Case No', party: 'Party Name', section: 'Section', stage: 'Stage', date: 'Date', prevDate: 'Previous Date', nextDate: 'Next Date' };
 
 const clean = (v) => String(v ?? '').replace(CTRL, ' ').replace(/\s+/g, ' ').trim();
 
@@ -102,6 +102,7 @@ export function createDiary(store) {
         court: row.court,
         caseNo: row.caseNo,
         party: row.party,
+        section: row.section || '',
         stage: row.stage,
         nextDate: '',
         auto: true,
@@ -175,7 +176,7 @@ export function createDiary(store) {
             throw new DiaryError(409, `This case already has an entry on ${after.date}.`, { code: 'order', details: { date: after.date } });
           }
           const source = before || chain[0];
-          for (const k of TEXT) if (!row[k]) row[k] = source[k];
+          for (const k of TEXT) if (!row[k]) row[k] = source[k] || '';
           const created = await tx.insert({ ...row, caseId, nextDate: '', auto: false, position: await tx.nextPosition(row.date) });
           if (nextDate) await setNext(tx, created, nextDate);
           await relink(tx, caseId);
@@ -268,11 +269,11 @@ export function createDiary(store) {
         patch.auto = false; // the advocate has now worked on this entry
         const updated = await tx.patch(id, patch);
 
-        // Corrections to court / case no / party carry forward to later pages that still show the old text.
+        // Corrections to court / case no / party / section carry forward to later pages that still show the old text.
         const remaining = clearing ? [] : later;
         for (const r of remaining) {
           const carry = {};
-          for (const k of TEXT) if (has(patch, k) && patch[k] !== row[k] && r[k] === row[k]) carry[k] = patch[k];
+          for (const k of TEXT) if (has(patch, k) && patch[k] !== (row[k] || '') && (r[k] || '') === (row[k] || '')) carry[k] = patch[k];
           if (Object.keys(carry).length) await tx.patch(r.id, carry);
         }
         // A changed stage carries to the next page only while that page is still untouched.

@@ -43,7 +43,7 @@ export default {
     signedInAs: 'साइन इन:',
     skip: 'पृष्ठ पर जाएँ',
   },
-  columns: { sno: 'क्र.सं.', prev: 'पूर्व तिथि', court: 'न्यायालय', caseNo: 'वाद संख्या', party: 'पक्षकार', stage: 'चरण', next: 'अगली तिथि' },
+  columns: { sno: 'क्र.सं.', prev: 'पूर्व तिथि', court: 'न्यायालय', caseNo: 'वाद संख्या', party: 'पक्षकार', section: 'धारा', stage: 'चरण', next: 'अगली तिथि' },
   page: {
     dayNo: (n, left) => `वर्ष का ${n}वाँ दिन, ${left} शेष`,
     week: (n) => `सप्ताह ${n}`,
@@ -106,6 +106,7 @@ export default {
     courtHint: 'जैसे ए.सी.जे.एम., विकासनगर',
     caseHint: 'जैसे 118/2022',
     partyHint: 'जैसे राज्य बनाम राम सिंह',
+    sectionHint: 'जैसे 302 भा.दं.सं.',
     existing: 'डायरी में पहले से है',
     useExisting: 'यही मामला जारी रखें',
     continuing: (d) => (d ? `डायरी का मामला जारी · पिछली तिथि ${d}` : 'डायरी का मामला जारी'),

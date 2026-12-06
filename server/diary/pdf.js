@@ -21,7 +21,7 @@ const LABELS = {
   en: {
     locale: 'en-IN',
     title: 'Case Diary',
-    columns: ['S.No.', 'Previous Date', 'Court', 'Case No', 'Party Name', 'Stage', 'Next Date'],
+    columns: ['S.No.', 'Previous Date', 'Court', 'Case No', 'Party Name', 'Section', 'Stage', 'Next Date'],
     cases: (n) => `${n} ${n === 1 ? 'case' : 'cases'}`,
     day: (n, total) => `Day ${n} of ${total}`,
     none: 'No cases are listed on this date.',
@@ -32,7 +32,7 @@ const LABELS = {
   hi: {
     locale: 'hi-IN',
     title: 'केस डायरी',
-    columns: ['क्र.सं.', 'पूर्व तिथि', 'न्यायालय', 'वाद संख्या', 'पक्षकार', 'चरण', 'अगली तिथि'],
+    columns: ['क्र.सं.', 'पूर्व तिथि', 'न्यायालय', 'वाद संख्या', 'पक्षकार', 'धारा', 'चरण', 'अगली तिथि'],
     cases: (n) => `${n} ${n === 1 ? 'मामला' : 'मामले'}`,
     day: (n, total) => `दिवस ${n} / ${total}`,
     none: 'इस तिथि पर कोई मामला सूचीबद्ध नहीं है।',
@@ -68,7 +68,7 @@ export function diaryPdf({ date, rows, settings: s = {}, lang = 'en' }) {
   const X = 36;
   const inner = W - X * 2;
   const bottom = H - 40;
-  const cols = [38, 80, 168, 130, 196, 78, inner - 690];
+  const cols = [38, 76, 140, 112, 170, 92, 76, inner - 704];
   const xs = cols.reduce((a, w) => [...a, a[a.length - 1] + w], [X]);
   const PAD = 7;
   const MIN_ROW = 27;
@@ -137,6 +137,7 @@ export function diaryPdf({ date, rows, settings: s = {}, lang = 'en' }) {
     { t: r.court },
     { t: r.caseNo },
     { t: r.party, f: 'bold' },
+    { t: r.section || '' },
     { t: L.stages[r.stage] || r.stage },
     { t: r.stage === RESOLVED ? '—' : dmy(r.nextDate), f: 'bold' },
   ];

@@ -215,7 +215,7 @@ html[lang^='hi'] .d-name-sub { margin-top: -0.1rem; padding-left: 0.1rem; font-s
 
 /* The ruled table */
 .d-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border-top: 2px solid #14231c; border-bottom: 1px solid #14231c; }
-.w-no { width: 4.1rem; } .w-no-wide { width: 8.4rem; } .w-prev { width: 8.2rem; } .w-court { width: 18%; } .w-case { width: 14.5%; } .w-stage { width: 10.4rem; } .w-next { width: 11rem; } .w-menu { width: 3.4rem; }
+.w-no { width: 4.1rem; } .w-no-wide { width: 8.4rem; } .w-prev { width: 8.2rem; } .w-court { width: 15.5%; } .w-case { width: 12.5%; } .w-section { width: 11%; } .w-stage { width: 10.4rem; } .w-next { width: 11rem; } .w-menu { width: 3.4rem; }
 .d-table th { padding: 0.65rem 0.7rem; text-align: left; font-size: 0.94rem; font-weight: 600; line-height: 1.2; color: #14231c; border-bottom: 1px solid #14231c; box-shadow: inset 0 -3px 0 transparent, inset 0 -4px 0 rgba(20, 35, 28, 0.22); }
 .d-table th + th, .d-row td + td { border-left: 1px solid var(--line); }
 .d-table .c-menu { border-left: 0 !important; padding: 0.2rem; }
@@ -568,6 +568,7 @@ html[lang^='hi'] .d-write button { font-style: normal; }
   .c-party { order: -2; grid-column: 1 / -1; padding-right: 2.4rem !important; }
   .c-court { order: -1; }
   .c-case { order: -1; }
+  .c-section { order: -1; grid-column: 1 / -1; }
   .c-prev { order: 0; } .c-stage { order: 1; } .c-next { order: 2; grid-column: 1 / -1; }
   .c-party .ink { font-size: 1.24rem; }
   .d-row .c-menu { position: absolute; right: 0.2rem; top: 0.3rem; }
@@ -599,7 +600,7 @@ html[lang^='hi'] .d-write button { font-style: normal; }
 }
 @media (min-width: 640px) and (max-width: 999px) {
   .d-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
-  .c-next { grid-column: auto; }
+  .c-next, .c-section { grid-column: auto; }
 }
 @media (max-width: 999px) { .d-give { margin-top: 0.25rem; padding-inline: 0.7rem; font-size: 0.93rem; } }
 @media (max-width: 560px) {

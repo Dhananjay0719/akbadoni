@@ -12,7 +12,7 @@ import { useDiary } from './store';
 import { dmy, errorText, shortDate, stageName, useT } from './text';
 import { useUi } from './ui';
 
-export const BLANK = { court: '', caseNo: '', party: '', stage: 'Appearance', prevDate: '', nextDate: '', caseId: '', lastDate: '' };
+export const BLANK = { court: '', caseNo: '', party: '', section: '', stage: 'Appearance', prevDate: '', nextDate: '', caseId: '', lastDate: '' };
 
 function useCaseSuggestions(q, onPage, skip) {
   const [hits, setHits] = useState([]);
@@ -77,7 +77,7 @@ export default function NewEntry({ date, no, draft, setDraft, rows, onDone, onCa
     return () => a.revert();
   }, []);
 
-  const continueCase = (o) => set({ caseId: o.row.caseId, court: o.row.court, caseNo: o.row.caseNo, party: o.row.party, stage: o.row.stage, lastDate: o.row.date, prevDate: o.row.date < date ? o.row.date : '' });
+  const continueCase = (o) => set({ caseId: o.row.caseId, court: o.row.court, caseNo: o.row.caseNo, party: o.row.party, section: o.row.section || '', stage: o.row.stage, lastDate: o.row.date, prevDate: o.row.date < date ? o.row.date : '' });
 
   async function submit(extra = {}) {
     setBusy(true);
@@ -87,6 +87,7 @@ export default function NewEntry({ date, no, draft, setDraft, rows, onDone, onCa
       court: draft.court,
       caseNo: draft.caseNo,
       party: draft.party,
+      section: draft.section,
       stage: draft.stage,
       nextDate: draft.nextDate,
       ...(draft.caseId ? { caseId: draft.caseId } : { prevDate: draft.prevDate }),
@@ -132,7 +133,7 @@ export default function NewEntry({ date, no, draft, setDraft, rows, onDone, onCa
       // Never throws away words already typed: only an empty line closes.
       e.preventDefault();
       e.stopPropagation();
-      if (!['court', 'caseNo', 'party', 'prevDate', 'nextDate', 'caseId'].some((k) => draft[k])) onCancel();
+      if (!['court', 'caseNo', 'party', 'section', 'prevDate', 'nextDate', 'caseId'].some((k) => draft[k])) onCancel();
     } else if (e.key === 'Enter' && e.target.matches('input')) {
       // Enter in any field of the line writes it (the inputs sit outside the form element).
       if (!e.defaultPrevented) onSubmit(e);
@@ -163,6 +164,9 @@ export default function NewEntry({ date, no, draft, setDraft, rows, onDone, onCa
         <td role="cell" className="c-party" data-label={C.party}>
           <Combo inputRef={party} label={C.party} placeholder={t.form.partyHint} maxLength={LIMITS.party} value={draft.party} heading={t.form.existing} onChange={(v) => { setAsking('party'); set({ party: v }); }} options={asking === 'party' ? cases : []} onChoose={continueCase} invalid={!!error} describedBy={error ? errId : undefined} />
         </td>
+        <td role="cell" className="c-section" data-label={C.section}>
+          <Combo label={C.section} placeholder={t.form.sectionHint} maxLength={LIMITS.section} value={draft.section} onChange={(v) => set({ section: v })} options={[]} />
+        </td>
         <td role="cell" className="c-stage" data-label={C.stage}>
           <button type="button" className="d-stage-btn" aria-haspopup="dialog" aria-label={`${C.stage}: ${stageName(t, draft.stage)}`} onClick={(e) => setPop({ kind: 'stage', anchor: e.currentTarget })}>
             <StageTag stage={draft.stage} /><ChevronDown className="h-4 w-4" />
@@ -180,7 +184,7 @@ export default function NewEntry({ date, no, draft, setDraft, rows, onDone, onCa
         </td>
       </tr>
       <tr role="row" className="d-new-foot">
-        <td role="cell" colSpan={8}>
+        <td role="cell" colSpan={9}>
           <form id={formId} onSubmit={onSubmit}>
             <div className="d-new-note">
               {draft.caseId && (

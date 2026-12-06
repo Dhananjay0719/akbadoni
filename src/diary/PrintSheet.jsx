@@ -30,8 +30,8 @@ export default function PrintSheet({ date, rows }) {
         <p>{t.print.day(dayOfYear(date), daysInYear(Number(date.slice(0, 4))))}  ·  {t.page.cases(rows.length)}</p>
       </div>
       <table>
-        <colgroup><col style={{ width: '5%' }} /><col style={{ width: '10.5%' }} /><col style={{ width: '21%' }} /><col style={{ width: '16%' }} /><col style={{ width: '25%' }} /><col style={{ width: '11%' }} /><col style={{ width: '11.5%' }} /></colgroup>
-        <thead><tr>{[C.sno, C.prev, C.court, C.caseNo, C.party, C.stage, C.next].map((x) => <th key={x}>{x}</th>)}</tr></thead>
+        <colgroup><col style={{ width: '5%' }} /><col style={{ width: '10%' }} /><col style={{ width: '18%' }} /><col style={{ width: '14%' }} /><col style={{ width: '21%' }} /><col style={{ width: '11%' }} /><col style={{ width: '10%' }} /><col style={{ width: '11%' }} /></colgroup>
+        <thead><tr>{[C.sno, C.prev, C.court, C.caseNo, C.party, C.section, C.stage, C.next].map((x) => <th key={x}>{x}</th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => (
             <tr key={r.id}>
@@ -40,12 +40,13 @@ export default function PrintSheet({ date, rows }) {
               <td>{r.court}</td>
               <td>{r.caseNo}</td>
               <td><b>{r.party}</b></td>
+              <td>{r.section}</td>
               <td>{stageName(t, r.stage)}</td>
               <td><b>{r.stage === RESOLVED ? '—' : dmy(r.nextDate)}</b></td>
             </tr>
           ))}
-          {!rows.length && <tr><td /><td colSpan={6}>{t.print.none}</td></tr>}
-          {Array.from({ length: blank }, (_, i) => <tr key={`b${i}`} className="print-blank">{Array.from({ length: 7 }, (__, k) => <td key={k}>&nbsp;</td>)}</tr>)}
+          {!rows.length && <tr><td /><td colSpan={7}>{t.print.none}</td></tr>}
+          {Array.from({ length: blank }, (_, i) => <tr key={`b${i}`} className="print-blank">{Array.from({ length: 8 }, (__, k) => <td key={k}>&nbsp;</td>)}</tr>)}
         </tbody>
       </table>
       <footer>{t.private}</footer>

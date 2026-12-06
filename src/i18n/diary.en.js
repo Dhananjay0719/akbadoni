@@ -43,7 +43,7 @@ export default {
     signedInAs: 'Signed in as',
     skip: 'Skip to the page',
   },
-  columns: { sno: 'S.No.', prev: 'Previous Date', court: 'Court', caseNo: 'Case No', party: 'Party Name', stage: 'Stage', next: 'Next Date' },
+  columns: { sno: 'S.No.', prev: 'Previous Date', court: 'Court', caseNo: 'Case No', party: 'Party Name', section: 'Section', stage: 'Stage', next: 'Next Date' },
   page: {
     dayNo: (n, left) => `Day ${n} of the year, ${left} remaining`,
     week: (n) => `Week ${n}`,
@@ -106,6 +106,7 @@ export default {
     courtHint: 'e.g. ACJM, Vikasnagar',
     caseHint: 'e.g. 118/2022',
     partyHint: 'e.g. State v. Ram Singh',
+    sectionHint: 'e.g. 302 IPC',
     existing: 'Already in the diary',
     useExisting: 'Continue this case',
     continuing: (d) => (d ? `Continuing a case from the diary · last date ${d}` : 'Continuing a case from the diary'),

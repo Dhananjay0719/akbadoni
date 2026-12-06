@@ -120,21 +120,21 @@ function DayPage({ date, live, sort, draft, setDraft }) {
       </div>
 
       <table className="d-table" role="table" aria-label={longDate(date, lang)}>
-        <colgroup><col className="w-no" /><col className="w-prev" /><col className="w-court" /><col className="w-case" /><col className="w-party" /><col className="w-stage" /><col className="w-next" /><col className="w-menu" /></colgroup>
+        <colgroup><col className="w-no" /><col className="w-prev" /><col className="w-court" /><col className="w-case" /><col className="w-party" /><col className="w-section" /><col className="w-stage" /><col className="w-next" /><col className="w-menu" /></colgroup>
         <thead role="rowgroup">
           <tr role="row">
-            {[[C.sno, 'c-no'], [C.prev, 'c-prev'], [C.court, 'c-court'], [C.caseNo, 'c-case'], [C.party, 'c-party'], [C.stage, 'c-stage'], [C.next, 'c-next']].map(([label, k]) => <th key={k} role="columnheader" scope="col" className={k}>{label}</th>)}
+            {[[C.sno, 'c-no'], [C.prev, 'c-prev'], [C.court, 'c-court'], [C.caseNo, 'c-case'], [C.party, 'c-party'], [C.section, 'c-section'], [C.stage, 'c-stage'], [C.next, 'c-next']].map(([label, k]) => <th key={k} role="columnheader" scope="col" className={k}>{label}</th>)}
             <th role="columnheader" scope="col" className="c-menu"><span className="sr-only">{t.nav.more}</span></th>
           </tr>
         </thead>
         <tbody role="rowgroup">
           {!rows && !error && <Skeleton />}
           {error && (
-            <tr role="row"><td role="cell" colSpan={8} className="d-fail">{t.page.failed} <button type="button" className="d-btn d-btn-line" onClick={retry}>{t.page.retry}</button></td></tr>
+            <tr role="row"><td role="cell" colSpan={9} className="d-fail">{t.page.failed} <button type="button" className="d-btn d-btn-line" onClick={retry}>{t.page.retry}</button></td></tr>
           )}
           {list.map((r, i) => <Row key={r.id} row={r} no={i + 1} fresh={fresh === r.id} />)}
           {rows && !list.length && !writing && (
-            <tr role="row" className="d-row d-none"><td role="cell" className="c-no" /><td role="cell" colSpan={7}><b>{t.page.empty}</b><span>{date < today ? t.page.emptyPast : t.page.emptyFuture}</span></td></tr>
+            <tr role="row" className="d-row d-none"><td role="cell" className="c-no" /><td role="cell" colSpan={8}><b>{t.page.empty}</b><span>{date < today ? t.page.emptyPast : t.page.emptyFuture}</span></td></tr>
           )}
           {rows && writing && (
             <NewEntry
@@ -156,7 +156,7 @@ function DayPage({ date, live, sort, draft, setDraft }) {
             />
           )}
           {rows && !writing && (
-            <tr role="row" className="d-row d-write"><td role="cell" className="c-no" /><td role="cell" colSpan={7}><button type="button" onClick={write}><Plus className="h-4 w-4" />{t.page.addLine}</button></td></tr>
+            <tr role="row" className="d-row d-write"><td role="cell" className="c-no" /><td role="cell" colSpan={8}><button type="button" onClick={write}><Plus className="h-4 w-4" />{t.page.addLine}</button></td></tr>
           )}
           {rows && Array.from({ length: blanks }, (_, i) => (
             <tr key={`b${i}`} className="d-row d-blank" aria-hidden="true" onClick={write}><td className="c-no" /><td /><td /><td /><td /><td /><td /><td /></tr>

@@ -1,5 +1,5 @@
 // One line of the diary:
-// S.No. | Previous Date | Court | Case No | Party Name | Stage | Next Date
+// S.No. | Previous Date | Court | Case No | Party Name | Section | Stage | Next Date
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Calendar, Check, ChevronDown, Dots, History, Trash } from '../components/Icons';
 import { gsap, reducedMotion } from '../lib/motion';
@@ -88,6 +88,7 @@ export default function Row({ row: saved, no, lead = null, fresh = false, base }
         <td role="cell" className="c-court" data-label={C.court}><InkText value={row.court} label={`${C.court} — ${who}`} maxLength={LIMITS.court} onSave={(v) => act.write('court', v)} placeholder="—" /></td>
         <td role="cell" className="c-case" data-label={C.caseNo}><InkText value={row.caseNo} label={`${C.caseNo} — ${who}`} maxLength={LIMITS.caseNo} onSave={(v) => act.write('caseNo', v)} placeholder="—" /></td>
         <td role="cell" className="c-party" data-label={C.party}><InkText value={row.party} label={C.party} maxLength={LIMITS.party} onSave={(v) => act.write('party', v)} placeholder="—" /></td>
+        <td role="cell" className="c-section" data-label={C.section}><InkText value={row.section || ''} label={`${C.section} — ${who}`} maxLength={LIMITS.section} onSave={(v) => act.write('section', v)} placeholder="—" /></td>
 
         <td role="cell" className="c-stage" data-label={C.stage}>
           <button type="button" className="d-stage-btn" aria-haspopup="dialog" aria-expanded={pop?.kind === 'stage'} aria-label={`${t.row.stageOf(who)}: ${stageName(t, row.stage)}`} onClick={open('stage')}>
