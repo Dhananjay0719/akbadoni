@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Plus, Trash } from '../components/Icons';
-import { DEFAULT_STAGES, LIMITS } from '../../shared/diary.js';
+import { DEFAULT_STAGES, LIMITS, canonicalStage } from '../../shared/diary.js';
 import { StageTag } from './StageMenu';
 import { useDiary } from './store';
 import { errorText, stageName, useT } from './text';
 import { Dialog, useUi } from './ui';
 
-/** Stages can be added and taken away; the four basic ones always stay. */
+/** Stages can be added and taken away; the standard ones always stay. */
 export default function StageManager({ onClose }) {
   const { t, lang } = useT();
   const { meta, saveStages } = useDiary();
@@ -26,7 +26,7 @@ export default function StageManager({ onClose }) {
       setBusy(false);
     }
   }
-  const clean = name.replace(/\s+/g, ' ').trim();
+  const clean = canonicalStage(name);
   const exists = stages.some((s) => s.toLowerCase() === clean.toLowerCase());
   return (
     <Dialog title={t.stage.manage} onClose={onClose} actions={<button type="button" className="d-btn d-btn-ink" onClick={onClose}>{t.stage.done}</button>}>

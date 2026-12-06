@@ -16,7 +16,7 @@
 // The store (JSON file or Postgres) only has to offer simple row operations inside a
 // transaction, so both behave identically.
 
-import { LIMITS, RESOLVED, isDate, normaliseCaseNo, orderStages } from '../../shared/diary.js';
+import { LIMITS, RESOLVED, canonicalStage, isDate, normaliseCaseNo, orderStages } from '../../shared/diary.js';
 
 export class DiaryError extends Error {
   constructor(status, message, { code = '', fields = null, details = null } = {}) {
@@ -81,7 +81,7 @@ export function createDiary(store) {
   // `list` is read before a transaction opens: a query on a second connection while one is held
   // could leave simultaneous saves waiting on each other.
   function validStage(value, list, current) {
-    const v = clean(value);
+    const v = canonicalStage(clean(value));
     if (!v) throw new DiaryError(422, 'Stage is required.', { code: 'invalid', fields: { stage: 'Stage is required.' } });
     if (current && v === current) return v;
     const hit = list.find((s) => s.toLowerCase() === v.toLowerCase());

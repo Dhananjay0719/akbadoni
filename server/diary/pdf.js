@@ -38,7 +38,7 @@ const LABELS = {
     none: 'इस तिथि पर कोई मामला सूचीबद्ध नहीं है।',
     confidential: 'निजी एवं गोपनीय',
     page: (a, b) => `पृष्ठ ${a} / ${b}`,
-    stages: { Appearance: 'उपस्थिति', Evidence: 'साक्ष्य', Argument: 'बहस', Resolved: 'निस्तारित' },
+    stages: { Appearance: 'उपस्थिति', Charge: 'आरोप', 'Prosecution Evidence': 'अभियोजन साक्ष्य', 'Statement under Section 313': 'धारा 313 के अंतर्गत बयान', 'Defence Evidence': 'बचाव साक्ष्य', Argument: 'बहस', Judgement: 'निर्णय', Objection: 'आपत्ति', 'Written Statement': 'लिखित कथन', Resolved: 'निस्तारित' },
   },
 };
 

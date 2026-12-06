@@ -10,12 +10,14 @@ process.env.STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'diary-test-'));
 const { createDiary, DiaryError } = await import('../server/diary/model.js');
 const { store } = process.env.DATABASE_URL ? await import('../server/diary/store-pg.js') : await import('../server/diary/store-json.js');
 const { RESOLVED, addMonths, dayOfYear, isDate, monthGrid, orderStages, todayIST } = await import('../shared/diary.js');
+const { DEFAULT_STAGES, canonicalStage } = await import('../shared/diary.js');
+const { updateStages } = await import('../server/diary/index.js');
 
 await store.init();
 const diary = createDiary(store);
 const TODAY = '2026-12-03';
 
-const base = { court: 'ASJ Vikasnagar', caseNo: 'ST 118/2022', party: 'State v. A', stage: 'Evidence' };
+const base = { court: 'ASJ Vikasnagar', caseNo: 'ST 118/2022', party: 'State v. A', stage: 'Prosecution Evidence' };
 const add = async (o = {}) => (await diary.create({ date: TODAY, ...base, ...o })).entry;
 const up = async (id, patch) => (await diary.update(id, patch, { today: TODAY })).entry;
 const on = async (date) => (await diary.day(date)).map((r) => r.party);
@@ -34,7 +36,7 @@ test('a next date carries the case to that page, with the previous date filled i
   assert.equal(e.nextDate, '2026-12-18');
   const [next] = await diary.day('2026-12-18');
   assert.equal(next.prevDate, TODAY);
-  assert.deepEqual([next.court, next.caseNo, next.party, next.stage, next.nextDate], [base.court, base.caseNo, base.party, 'Evidence', '']);
+  assert.deepEqual([next.court, next.caseNo, next.party, next.stage, next.nextDate], [base.court, base.caseNo, base.party, 'Prosecution Evidence', '']);
   assert.equal(next.caseId, e.caseId);
 });
 
@@ -43,7 +45,7 @@ test('the case keeps moving forward, even into the next year', async () => {
   const [b] = await diary.day('2026-12-18');
   await up(b.id, { stage: 'Argument', nextDate: '2027-01-06' });
   assert.deepEqual(await chain(e.caseId), [
-    ['2026-11-12', TODAY, '2026-12-18', 'Evidence'],
+    ['2026-11-12', TODAY, '2026-12-18', 'Prosecution Evidence'],
     [TODAY, '2026-12-18', '2027-01-06', 'Argument'],
     ['2026-12-18', '2027-01-06', '', 'Argument'],
   ]);
@@ -56,7 +58,7 @@ test('changing a next date moves the case; clearing it takes the case off that p
   assert.deepEqual(await on('2026-12-21'), ['State v. A']);
   await up(e.id, { nextDate: '' });
   assert.deepEqual(await on('2026-12-21'), []);
-  assert.deepEqual(await chain(e.caseId), [['', TODAY, '', 'Evidence']]);
+  assert.deepEqual(await chain(e.caseId), [['', TODAY, '', 'Prosecution Evidence']]);
 });
 
 test('a resolved case has no next date and leaves the page it had been carried to', async () => {
@@ -120,7 +122,7 @@ test('a stage change carries to the next page only while that page is untouched'
   await up(e.id, { stage: 'Argument' });
   assert.equal((await diary.day('2026-12-18'))[0].stage, 'Argument');
   await up((await diary.day('2026-12-18'))[0].id, { stage: 'Appearance' });
-  await up(e.id, { stage: 'Evidence' });
+  await up(e.id, { stage: 'Prosecution Evidence' });
   assert.equal((await diary.day('2026-12-18'))[0].stage, 'Appearance');
 });
 
@@ -129,7 +131,7 @@ test('removing one entry closes the chain; removing the case clears every page',
   const [b] = await diary.day('2026-12-18');
   await up(b.id, { nextDate: '2027-01-06' });
   await diary.remove(b.id);
-  assert.deepEqual(await chain(e.caseId), [['', TODAY, '2027-01-06', 'Evidence'], [TODAY, '2027-01-06', '', 'Evidence']]);
+  assert.deepEqual(await chain(e.caseId), [['', TODAY, '2027-01-06', 'Prosecution Evidence'], [TODAY, '2027-01-06', '', 'Prosecution Evidence']]);
   await diary.remove(e.id, 'case');
   assert.deepEqual(await chain(e.caseId), []);
   await fails(diary.remove(e.id), 'missing');
@@ -151,8 +153,8 @@ test('an existing case can be written on another date', async () => {
   const r = await diary.create({ date: '2026-12-10', caseId: e.caseId, stage: 'Appearance' });
   assert.equal(r.entry.party, 'State v. A');
   assert.deepEqual((await chain(e.caseId)).map((x) => x.slice(0, 3)), [['', TODAY, '2026-12-10'], [TODAY, '2026-12-10', '2026-12-18'], ['2026-12-10', '2026-12-18', '']]);
-  await fails(diary.create({ date: '2026-12-10', caseId: e.caseId, stage: 'Evidence' }), 'exists');
-  await fails(diary.create({ date: '2026-12-09', caseId: 'nope', stage: 'Evidence' }), 'missing');
+  await fails(diary.create({ date: '2026-12-10', caseId: e.caseId, stage: 'Prosecution Evidence' }), 'exists');
+  await fails(diary.create({ date: '2026-12-09', caseId: 'nope', stage: 'Prosecution Evidence' }), 'missing');
 });
 
 test('moving an entry to another page', async () => {
@@ -186,7 +188,7 @@ test('calendar counts and search', async () => {
 
 test('input is checked', async () => {
   await fails(diary.create({ ...base, date: 'tomorrow' }), 'invalid');
-  await fails(diary.create({ date: TODAY, court: 'X', stage: 'Evidence' }), 'invalid');
+  await fails(diary.create({ date: TODAY, court: 'X', stage: 'Prosecution Evidence' }), 'invalid');
   await fails(add({ stage: 'Nonsense' }), 'invalid');
   await fails(add({ party: 'x'.repeat(300) }), 'invalid');
   await fails(add({ prevDate: '2026-12-03' }), 'invalid');
@@ -196,19 +198,36 @@ test('input is checked', async () => {
   await fails(up('missing', { party: 'x' }), 'missing');
 });
 
-test('stages: the four standard ones always exist, Resolved stays last', async () => {
-  assert.deepEqual(await diary.stages(), ['Appearance', 'Evidence', 'Argument', RESOLVED]);
-  assert.deepEqual(await diary.setStages(['Framing of Charge', 'resolved', 'evidence', ' Judgement  Reserved ']), ['Appearance', 'Evidence', 'Argument', 'Framing of Charge', 'Judgement Reserved', RESOLVED]);
-  const e = await add({ stage: 'framing of charge' });
-  assert.equal(e.stage, 'Framing of Charge');
+test('stages: the standard ones in order, spelled correctly, Resolved last', async () => {
+  const standard = ['Appearance', 'Charge', 'Prosecution Evidence', 'Statement under Section 313', 'Defence Evidence', 'Argument', 'Judgement', 'Objection', 'Written Statement', RESOLVED];
+  assert.deepEqual(await diary.stages(), standard);
+  assert.deepEqual(await diary.setStages(['cross examination', 'resolved', 'arguement', ' Judgement  Reserved ']), [...standard.slice(0, -1), 'Cross Examination', 'Judgement Reserved', RESOLVED]);
+  const e = await add({ stage: 'cross examination' });
+  assert.equal(e.stage, 'Cross Examination');
+  assert.equal((await up(e.id, { stage: 'judgment' })).stage, 'Judgement'); // misspelling → the standard stage
+  assert.equal((await up(e.id, { stage: 'statement under 313' })).stage, 'Statement under Section 313');
   await diary.setStages([]);
-  assert.equal((await up(e.id, { court: 'New' })).stage, 'Framing of Charge'); // existing entries keep a retired stage
+  await up(e.id, { stage: 'Cross Examination' }).catch(() => {}); // a retired stage cannot be picked again…
+  assert.equal((await up(e.id, { court: 'New' })).stage, 'Statement under Section 313'); // …and a saved one stays
+  for (const [from, to] of [['Evidence', 'Prosecution Evidence'], ['defense evidence', 'Defence Evidence'], ['written statement', 'Written Statement'], ['Objection', 'Objection']]) assert.equal(canonicalStage(from), to);
+});
+
+test('stages: the one-time update turns "Evidence" into "Prosecution Evidence" and fixes spellings', async () => {
+  await store.transaction(async (tx) => {
+    await tx.insert({ date: TODAY, court: 'X', caseNo: '1', party: 'Old evidence', stage: 'Evidence', position: 1 });
+    await tx.insert({ date: TODAY, court: 'X', caseNo: '2', party: 'Old typo', stage: 'arguement', position: 2 });
+  });
+  await store.setMeta({ stages: ['Appearance', 'Evidence', 'Argument', 'arguement', 'Bail hearing', RESOLVED] });
+  assert.equal(await updateStages(store), true);
+  assert.deepEqual((await diary.day(TODAY)).map((r) => r.stage), ['Prosecution Evidence', 'Argument']);
+  assert.deepEqual(await diary.stages(), [...DEFAULT_STAGES.slice(0, -1), 'Bail Hearing', RESOLVED]);
+  assert.equal(await updateStages(store), false); // once only
 });
 
 test('a failed change leaves nothing behind', async () => {
   const before = JSON.stringify(await diary.range('2026-01-01', '2027-12-31', true));
   await assert.rejects(store.transaction(async (tx) => {
-    await tx.insert({ date: TODAY, court: 'X', caseNo: '1', party: 'P', stage: 'Evidence', position: 1 });
+    await tx.insert({ date: TODAY, court: 'X', caseNo: '1', party: 'P', stage: 'Prosecution Evidence', position: 1 });
     throw new Error('boom');
   }));
   assert.equal(JSON.stringify(await diary.range('2026-01-01', '2027-12-31', true)), before);
@@ -231,7 +250,7 @@ test('dates', () => {
   assert.equal(monthGrid(2026, 12)[0], '2026-11-30');
   assert.equal(monthGrid(2026, 12)[41], '2027-01-10');
   assert.equal(todayIST(new Date('2026-12-02T19:00:00Z')), '2026-12-03'); // already tomorrow in India
-  assert.deepEqual(orderStages(null), ['Appearance', 'Evidence', 'Argument', RESOLVED]);
+  assert.deepEqual(orderStages(null), DEFAULT_STAGES);
 });
 
 test('pdf: a page in English and Hindi', async () => {

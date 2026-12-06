@@ -32,7 +32,18 @@ export const stageName = (t, stage) => t.stages[stage] || stage;
 
 /** Which colour family a stage belongs to. */
 export function stageTone(stage) {
-  const known = { Appearance: 'brass', Evidence: 'blue', Argument: 'plum', Resolved: 'wax' }[stage];
+  const known = {
+    Appearance: 'brass',
+    Charge: 'umber',
+    'Prosecution Evidence': 'blue',
+    'Statement under Section 313': 'teal',
+    'Defence Evidence': 'green',
+    Argument: 'plum',
+    Judgement: 'slate',
+    Objection: 'umber',
+    'Written Statement': 'teal',
+    Resolved: 'wax',
+  }[stage];
   if (known) return known;
   let h = 0;
   for (const ch of stage || '') h = (h * 31 + ch.codePointAt(0)) % 997;

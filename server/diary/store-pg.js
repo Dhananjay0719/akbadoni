@@ -189,6 +189,9 @@ export const store = {
 
   caseRows: (caseId) => reads(q).chain(caseId),
 
+  stagesInUse: async () => (await q('select distinct stage from diary_entries')).map((r) => r.stage),
+  renameStage: (from, to) => q('update diary_entries set stage = $2 where stage = $1', [from, to]),
+
   courts: async () => (await q(`select court from diary_entries where court <> '' group by court order by count(*) desc, court limit 100`)).map((r) => r.court),
 
   async getMeta() {

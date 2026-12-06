@@ -36,6 +36,25 @@ export default function Row({ row: saved, no, lead = null, fresh = false, base }
   const act = useCaseActions(saved, { rowRef: tr });
   const { row, state, who } = act;
   const [pop, setPop] = useState(null); // { kind, anchor }
+  // A stage picked from the list waits here until 'Save changes', so a slip of the finger
+  // never changes a case's stage.
+  const [pending, setPending] = useState(null);
+  const [savingStage, setSavingStage] = useState(false);
+  useEffect(() => {
+    if (!pending) return undefined;
+    const warn = (e) => e.preventDefault(); // the browser asks before leaving with it unsaved
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [pending]);
+  const saveStage = async () => {
+    setSavingStage(true);
+    try {
+      await act.setStage(pending);
+    } finally {
+      setSavingStage(false);
+      setPending(null);
+    }
+  };
   const resolved = row.stage === RESOLVED;
   const wasResolved = useRef(resolved);
   const pressed = resolved && !wasResolved.current;
@@ -90,11 +109,20 @@ export default function Row({ row: saved, no, lead = null, fresh = false, base }
         <td role="cell" className="c-party" data-label={C.party}><InkText value={row.party} label={C.party} maxLength={LIMITS.party} onSave={(v) => act.write('party', v)} placeholder="—" /></td>
         <td role="cell" className="c-section" data-label={C.section}><InkText value={row.section || ''} label={`${C.section} — ${who}`} maxLength={LIMITS.section} onSave={(v) => act.write('section', v)} placeholder="—" /></td>
 
-        <td role="cell" className="c-stage" data-label={C.stage}>
-          <button type="button" className="d-stage-btn" aria-haspopup="dialog" aria-expanded={pop?.kind === 'stage'} aria-label={`${t.row.stageOf(who)}: ${stageName(t, row.stage)}`} onClick={open('stage')}>
-            <StageTag stage={row.stage} />
+        <td role="cell" className={`c-stage ${pending ? 'is-pending' : ''}`} data-label={C.stage}>
+          <button type="button" className="d-stage-btn" aria-haspopup="dialog" aria-expanded={pop?.kind === 'stage'} aria-label={`${t.row.stageOf(who)}: ${stageName(t, pending || row.stage)}`} onClick={open('stage')}>
+            <StageTag stage={pending || row.stage} />
             <ChevronDown className="h-4 w-4" />
           </button>
+          {pending && (
+            <div className="d-stage-confirm" role="status">
+              <p>{t.stage.changed}</p>
+              <div>
+                <button type="button" className="d-btn d-btn-ink" disabled={savingStage} onClick={saveStage}><Check className="h-4 w-4" />{t.stage.saveChange}</button>
+                <button type="button" className="d-btn d-btn-line" disabled={savingStage} onClick={() => setPending(null)}>{t.stage.undo}</button>
+              </div>
+            </div>
+          )}
         </td>
 
         <td role="cell" className="c-next" data-label={C.next}>
@@ -115,7 +143,7 @@ export default function Row({ row: saved, no, lead = null, fresh = false, base }
         </td>
       </tr>
 
-      {pop?.kind === 'stage' && <StageMenu anchor={pop.anchor} value={row.stage} label={t.row.stageOf(who)} onClose={close} onPick={(s) => { close(); act.setStage(s); }} />}
+      {pop?.kind === 'stage' && <StageMenu anchor={pop.anchor} value={pending || row.stage} label={t.row.stageOf(who)} onClose={close} onPick={(s) => { close(); setPending(s === row.stage ? null : s); }} />}
       {pop?.kind === 'next' && (
         <DatePicker
           anchor={pop.anchor} align="end" quick title={t.date.pickNext} value={row.nextDate} base={base || (row.date > today ? row.date : today)} min={addDays(row.date, 1)}

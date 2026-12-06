@@ -4,7 +4,7 @@ import { RESOLVED } from '../../shared/diary.js';
 import { flySlip } from './fly';
 import { useShell } from './Shell';
 import { useDiary } from './store';
-import { errorText, shortDate, useT } from './text';
+import { errorText, shortDate, stageName, useT } from './text';
 import { useUi } from './ui';
 
 export function useCaseActions(row, { rowRef, total = 0 } = {}) {
@@ -66,6 +66,7 @@ export function useCaseActions(row, { rowRef, total = 0 } = {}) {
       if (!r) return;
       if (stage === RESOLVED) toast(t.resolvedToast);
       else if (was === RESOLVED) toast(t.reopened);
+      else toast(t.stage.saved(stageName(t, stage)));
     },
     setNext: async (date) => {
       if (date === row.nextDate) return;

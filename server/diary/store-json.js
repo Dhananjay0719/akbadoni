@@ -75,6 +75,12 @@ export const store = {
   search: async (text, today) => q.searchOf(load().entries, text, today),
   caseRows: async (caseId) => q.chainOf(load().entries, caseId),
   courts: async () => q.courtsOf(load().entries),
+  stagesInUse: async () => [...new Set(load().entries.map((r) => r.stage))],
+  renameStage: (from, to) =>
+    serial(async () => {
+      const s = load();
+      await save({ ...s, entries: s.entries.map((r) => (r.stage === from ? { ...r, stage: to } : r)) });
+    }),
   getMeta: async () => load().meta || {},
   setMeta: (meta) =>
     serial(async () => {

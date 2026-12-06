@@ -3,7 +3,21 @@
 // with a time zone. "Today" is always the date in India, wherever the server happens to run.
 
 export const RESOLVED = 'Resolved';
-export const DEFAULT_STAGES = ['Appearance', 'Evidence', 'Argument', RESOLVED];
+// The stages in the order a case moves through them (the owner's order, December 2026).
+export const DEFAULT_STAGES = [
+  'Appearance',
+  'Charge',
+  'Prosecution Evidence',
+  'Statement under Section 313',
+  'Defence Evidence',
+  'Argument',
+  'Judgement',
+  'Objection',
+  'Written Statement',
+  RESOLVED,
+];
+// Raised when the stage list changes in a way stored entries must follow (server/diary/index.js).
+export const STAGES_VERSION = 2;
 export const MAX_STAGES = 30;
 
 export const LIMITS = { court: 160, caseNo: 120, party: 240, section: 200, stage: 40 };
@@ -58,12 +72,42 @@ export function monthGrid(year, month) {
 /** Case numbers compared loosely: "S.T. 118/2022" equals "ST 118 / 2022". */
 export const normaliseCaseNo = (s) => String(s || '').toLowerCase().replace(/[\s.\-_,()]+/g, '');
 
-/** Stage list in display order: the working stages first, "Resolved" always last. */
+// Older names and common misspellings, by their letters and digits only, and the stage they mean.
+// "Evidence" was the old single evidence stage: those cases are at the prosecution's evidence.
+const ALIASES = {
+  apperance: 'Appearance', appearence: 'Appearance', apperence: 'Appearance',
+  charges: 'Charge', framingofcharge: 'Charge', framingofcharges: 'Charge', chargeframing: 'Charge',
+  evidence: 'Prosecution Evidence', evidance: 'Prosecution Evidence', prosecutionevidance: 'Prosecution Evidence', pe: 'Prosecution Evidence',
+  defenseevidence: 'Defence Evidence', defenseevidance: 'Defence Evidence', defenceevidance: 'Defence Evidence', de: 'Defence Evidence',
+  arguement: 'Argument', arguments: 'Argument', arguements: 'Argument', finalargument: 'Argument', finalarguments: 'Argument',
+  judgment: 'Judgement', judgements: 'Judgement', judgments: 'Judgement',
+  objections: 'Objection',
+  writtenstatements: 'Written Statement', ws: 'Written Statement',
+};
+const SMALL = new Set(['under', 'of', 'and', 'or', 'for', 'in', 'on', 'by', 'to', 'the', 'a', 'an', 'u/s']);
+const letters = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const KNOWN = new Map(DEFAULT_STAGES.map((s) => [letters(s), s]));
+
+/** A stage as it should be written: a known stage spelled correctly, any other with capitals. */
+export function canonicalStage(raw) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, LIMITS.stage);
+  if (!s) return '';
+  const k = letters(s);
+  if (KNOWN.has(k)) return KNOWN.get(k);
+  if (ALIASES[k]) return ALIASES[k];
+  if (/313/.test(k) && /statement|313$|^313/.test(k)) return 'Statement under Section 313';
+  return s
+    .split(' ')
+    .map((w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
+}
+
+/** Stage list in display order: the standard stages first, then any added, "Resolved" always last. */
 export function orderStages(list) {
   const seen = new Set([RESOLVED.toLowerCase()]);
   const out = [];
   for (const raw of [...DEFAULT_STAGES.slice(0, -1), ...(Array.isArray(list) ? list : [])]) {
-    const s = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, LIMITS.stage);
+    const s = canonicalStage(raw);
     if (!s || seen.has(s.toLowerCase())) continue;
     seen.add(s.toLowerCase());
     out.push(s);

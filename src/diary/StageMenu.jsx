@@ -1,7 +1,7 @@
-// The Stage dropdown: Appearance, Evidence, Argument, Resolved and any stage the advocate adds.
+// The Stage dropdown: the standard stages (shared/diary.js), any the advocate adds, and Resolved.
 import { useRef, useState } from 'react';
 import { Check, Plus } from '../components/Icons';
-import { DEFAULT_STAGES, LIMITS, RESOLVED } from '../../shared/diary.js';
+import { DEFAULT_STAGES, LIMITS, RESOLVED, canonicalStage } from '../../shared/diary.js';
 import { useDiary } from './store';
 import { errorText, stageName, stageTone, useT } from './text';
 import { Popover, useUi } from './ui';
@@ -39,7 +39,7 @@ export default function StageMenu({ anchor, value, label, onPick, onClose }) {
 
   async function add(e) {
     e.preventDefault();
-    const clean = name.replace(/\s+/g, ' ').trim();
+    const clean = canonicalStage(name);
     if (!clean || busy) return;
     const had = stages.find((s) => s.toLowerCase() === clean.toLowerCase());
     if (had) {
